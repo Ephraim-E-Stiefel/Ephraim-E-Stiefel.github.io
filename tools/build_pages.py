@@ -16,7 +16,7 @@ LINKEDIN = "https://www.linkedin.com/in/ephraim-e-stiefel-218512229/"
 UPDATED = "29.11.2026"
 
 # Google-Kalender-Terminplan. Solange leer, oeffnet der Knopf eine Mail mit Betreff "Termin".
-BOOKING_URL = ""
+BOOKING_URL = "https://calendar.app.google/MesAZ9YCL9pASjjz5"
 
 PATHS = {"en": "", "fr": "fr/", "de": "de/"}
 ORDER = ["en", "fr", "de"]
