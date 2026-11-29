@@ -34,7 +34,6 @@ TEXT = {
         "skip": "Skip to content", "nav_label": "Sections", "lang_label": "Language",
         "nav": ["Approach", "Outcomes", "About"],
         "book_short": "Book a call",
-        "pill": "Transformation partner for SMEs in Geneva and Vaud",
         "h1": "Business transformation for SMEs.", "h1_accent": "With AI as the tool.",
         "lead": "I help owner-run companies grow their margins by changing how the work runs: how requests and orders move through the company, and how your team finds what the company already knows.",
         "lead2": "First we look together at where change pays off. Then I implement it and keep it running.",
@@ -78,7 +77,6 @@ TEXT = {
         "skip": "Aller au contenu", "nav_label": "Sections", "lang_label": "Langue",
         "nav": ["Démarche", "Résultats", "À propos"],
         "book_short": "Prendre rendez-vous",
-        "pill": "Partenaire de transformation pour les PME à Genève et Vaud",
         "h1": "Transformation d'entreprise pour les PME.", "h1_accent": "Avec l'IA comme outil.",
         "lead": "J'aide les PME dirigées par leur propriétaire à améliorer leurs marges en changeant la façon dont le travail se fait : comment les demandes et les commandes circulent dans l'entreprise, et comment votre équipe retrouve ce que l'entreprise sait déjà.",
         "lead2": "D'abord, nous regardons ensemble où un changement vaut la peine. Ensuite, je le mets en place et je le fais vivre.",
@@ -122,7 +120,6 @@ TEXT = {
         "skip": "Zum Inhalt", "nav_label": "Abschnitte", "lang_label": "Sprache",
         "nav": ["Vorgehen", "Ergebnisse", "Über mich"],
         "book_short": "Termin buchen",
-        "pill": "Transformationspartner für KMU in Genf und der Waadt",
         "h1": "Transformation für KMU.", "h1_accent": "Mit KI als Werkzeug.",
         "lead": "Ich helfe inhabergeführten Firmen, ihre Marge zu steigern, indem wir ändern, wie die Arbeit läuft: wie Anfragen und Aufträge durch die Firma gehen und wie Ihr Team findet, was die Firma schon weiss.",
         "lead2": "Zuerst schauen wir gemeinsam, wo sich eine Änderung lohnt. Dann setze ich sie selbst um und halte sie am Laufen.",
@@ -240,7 +237,6 @@ def page(lang):
 <section class="hero">
   <div class="wrap grid">
     <div>
-      <p class="pill">{e(t["pill"])}</p>
       <h1>{e(t["h1"])} <span class="accent">{e(t["h1_accent"])}</span></h1>
       <p class="lead">{e(t["lead"])}</p>
       <p>{e(t["lead2"])}</p>
