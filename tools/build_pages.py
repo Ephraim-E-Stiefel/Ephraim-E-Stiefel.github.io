@@ -50,7 +50,7 @@ TEXT = {
         "so_p": "I help SMEs grow their margins by changing how they work. First I understand how your business runs. Then I change what pays off. Then I make sure it keeps working. AI is my main tool, not the goal.",
         "offers": [
             ("Diagnostic", "In one to two weeks, three concrete opportunities in your company with an estimated value, and a clear recommendation. The starting point for every project."),
-            ("Process automation", "Requests, quotes and orders run through one channel. Customers see the status themselves. Your ERP stays in place."),
+            ("Process automation", "Incoming supplier invoices are read automatically, checked against the order and prepared for your accounting. Your team only handles the exceptions. Your accounting software stays in place."),
             ("Company AI assistant", "An AI that knows your documents, your products and the way you write. Set up in your own account, with clear rules."),
             ("Monthly care", "I keep everything up to date, add new tasks and answer your team's questions."),
         ],
@@ -95,7 +95,7 @@ TEXT = {
         "so_p": "J'aide les PME à améliorer leurs marges en changeant la façon dont elles travaillent. D'abord je comprends comment votre entreprise fonctionne. Ensuite je change ce qui rapporte. Puis je m'assure que ça tient dans la durée. L'IA est mon outil principal, pas une fin en soi.",
         "offers": [
             ("Diagnostic", "En une à deux semaines, trois opportunités concrètes chez vous, chiffrées, et une recommandation claire. Point de départ de tout projet."),
-            ("Automatisation des processus", "Demandes, offres et commandes passent par un seul canal. Vos clients voient le statut eux-mêmes. Votre ERP reste en place."),
+            ("Automatisation des processus", "Les factures fournisseurs sont lues automatiquement, comparées à la commande et préparées pour votre comptabilité. Votre équipe ne traite que les exceptions. Votre logiciel comptable reste en place."),
             ("IA d'entreprise", "Une IA qui connaît vos documents, vos produits et votre façon d'écrire. Installée dans votre propre compte, avec des règles claires."),
             ("Suivi mensuel", "Je garde le tout à jour, j'ajoute de nouvelles tâches et je réponds aux questions de votre équipe."),
         ],
@@ -140,7 +140,7 @@ TEXT = {
         "so_p": "Ich helfe KMU, ihre Marge zu steigern, indem wir ändern, wie sie arbeiten. Zuerst verstehe ich, wie Ihre Firma läuft. Dann ändere ich, was sich lohnt. Dann sorge ich dafür, dass es läuft. KI ist mein Hauptwerkzeug, nicht das Ziel.",
         "offers": [
             ("KI-Check", "In ein bis zwei Wochen drei konkrete Chancen in Ihrer Firma mit geschätztem Wert, und eine klare Empfehlung. Der Einstieg in jedes Projekt."),
-            ("Prozessautomatisierung", "Anfragen, Offerten und Aufträge laufen über einen Eingang. Kunden sehen den Stand selbst. Ihr ERP bleibt."),
+            ("Prozessautomatisierung", "Eingehende Lieferantenrechnungen werden automatisch gelesen, mit der Bestellung abgeglichen und für die Buchhaltung vorbereitet. Ihr Team bearbeitet nur noch die Ausnahmen. Ihre Buchhaltungssoftware bleibt."),
             ("Firmen-KI", "Eine KI, die Ihre Dokumente, Ihre Produkte und Ihren Schreibstil kennt. Eingerichtet in Ihrem eigenen Konto, mit klaren Regeln."),
             ("Monatliche Betreuung", "Ich halte alles aktuell, ergänze neue Aufgaben und beantworte die Fragen Ihres Teams."),
         ],
