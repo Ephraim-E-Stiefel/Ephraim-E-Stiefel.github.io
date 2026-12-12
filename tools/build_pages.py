@@ -22,9 +22,7 @@ PATHS = {"en": "", "fr": "fr/", "de": "de/"}
 ORDER = ["en", "fr", "de"]
 NAMES = {"en": "English", "fr": "Français", "de": "Deutsch"}
 
-FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' "
-           "height='32' rx='6' fill='%23143d32'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='15' "
-           "font-weight='700' text-anchor='middle' fill='%23ffffff'%3EES%3C/text%3E%3C/svg%3E")
+# Icon: Lorbeer-Emblem (Pfeil mit Leiterbahnen), erzeugt mit tools/linkedin_thumbnail.py favicon 1 (12.12.2026).
 CSP = ("default-src 'none'; img-src 'self' data:; style-src 'self'; base-uri 'none'; form-action 'none'")
 
 # Aufbau seit 2.12.2026 (Coaching Laurent 30.11.): oben Herausforderung, Loesung, Nutzen aus Kundensicht.
@@ -229,7 +227,9 @@ def page(lang):
 <meta name="description" content="{e(t["desc"])}">
 <link rel="canonical" href="{SITE}{PATHS[lang]}">
 {alts}
-<link rel="icon" href="{FAVICON}">
+<link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{up}assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
 <link rel="stylesheet" href="{up}assets/style.css">
 </head>
 <body>

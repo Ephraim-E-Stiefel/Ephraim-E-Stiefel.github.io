@@ -6,6 +6,7 @@ Rendered with headless Chrome, no extra installs.
 
     python tools/linkedin_thumbnail.py drafts OUT_DIR    # three emblem variants side by side
     python tools/linkedin_thumbnail.py final V           # assets/linkedin-featured.png with variant V (1-3)
+    python tools/linkedin_thumbnail.py favicon V         # assets/favicon.svg, favicon-48.png, apple-touch-icon.png
 """
 import math
 import pathlib
@@ -116,8 +117,26 @@ def final(v):
     render(html, str(ROOT / "assets" / "linkedin-featured.png"), 1200, 627)
 
 
+def favicon_svg(v):
+    """Emblem on a rounded green tile, enlarged so it still reads at 16-32 px."""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">'
+            f'<rect width="512" height="512" rx="96" fill="{GREEN}"/>'
+            f'<g transform="translate(256 256) scale(1.3) translate(-256 -256)">{WREATH.format(c=WHITE)}{CENTRES[v]()}</g></svg>\n')
+
+
+def favicon(v):
+    svg = favicon_svg(v)
+    (ROOT / "assets" / "favicon.svg").write_text(svg, encoding="utf-8")
+    print(ROOT / "assets" / "favicon.svg")
+    for name, px in (("favicon-48.png", 48), ("apple-touch-icon.png", 180)):
+        html = f"<html><body style='margin:0;background:transparent'><svg width='{px}' height='{px}'" + svg[4:] + "</body></html>"
+        render(html, str(ROOT / "assets" / name), px, px)
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "drafts":
         drafts(sys.argv[2])
+    elif sys.argv[1] == "favicon":
+        favicon(int(sys.argv[2]))
     else:
         final(int(sys.argv[2]))
