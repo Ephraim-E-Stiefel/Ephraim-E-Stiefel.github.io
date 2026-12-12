@@ -143,6 +143,60 @@ def final(zoom="0.76", pad="30"):
     print(out)
 
 
+def shoot(html, out, w, h):
+    """Render html (served from the repo root, so assets/ paths and the site font load) to a w x h PNG."""
+    import functools, http.server, threading
+    tmp = ROOT / "_render_tmp.html"
+    tmp.write_text(html, encoding="utf-8")
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT))
+    handler.log_message = lambda *a: None
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        with tempfile.TemporaryDirectory() as prof:
+            subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={prof}",
+                            "--virtual-time-budget=3000", f"--window-size={w},{h}", f"--screenshot={out}",
+                            f"http://127.0.0.1:{srv.server_address[1]}/_render_tmp.html"],
+                           check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    finally:
+        srv.shutdown()
+        tmp.unlink()
+    print(out)
+
+
+def banner():
+    """LinkedIn background banner 1584x396 (2026-12-12), same language as the website hero, no photo, no logo.
+    LinkedIn lays the profile photo over the bottom left and crops the sides on phones, so the text sits
+    centre-right and the left third stays quiet."""
+    mono = "ui-monospace,'Cascadia Mono',Consolas,monospace"
+    grid = "".join(f"<i style='left:{66 + k * 132}px'></i>" for k in range(12))
+    corner = "position:absolute;width:18px;height:18px;border:0 solid #a8dcff;"
+    html = f"""<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face {{ font-family: 'Public Sans'; font-weight: 100 900; src: url('assets/fonts/publicsans-latin.woff2') format('woff2'); }}
+body {{ margin: 0; width: 1584px; height: 396px; position: relative; overflow: hidden; background: #070b14;
+  font-family: 'Public Sans', sans-serif; color: #e6edf7; }}
+.g i {{ position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(110,165,235,.07); }}
+.glow {{ position: absolute; right: -200px; top: -260px; width: 900px; height: 700px;
+  background: radial-gradient(closest-side, rgba(15,34,68,.95), rgba(7,11,20,0)); }}
+.m {{ font: 13px {mono}; letter-spacing: .1em; color: #9db0c9; text-transform: uppercase; }}
+.t {{ position: absolute; left: 594px; top: 92px; }}
+h1 {{ margin: 0; font-size: 70px; line-height: 1.02; letter-spacing: -.035em; font-weight: 800; white-space: nowrap; }}
+h1 span {{ display: block; font-weight: 300; color: #5fb4ff; margin-top: 4px; }}
+.rule {{ position: absolute; left: 594px; right: 66px; top: 286px; border-top: 1px solid rgba(150,195,245,.42); }}
+</style></head><body>
+<div class="glow"></div><div class="g">{grid}</div>
+<div class="m" style="position:absolute;left:66px;top:40px"><b style="color:#5fb4ff;font-weight:400">01</b> &nbsp;Transformation</div>
+<div class="m" style="position:absolute;right:66px;top:40px">GVA 46.2044&deg; N / 6.1432&deg; E</div>
+<div class="t"><h1>Transformation partner.<span>Digital strategy and AI.</span></h1></div>
+<div class="rule"></div>
+<div class="m" style="position:absolute;left:594px;top:304px">Process optimization / Data / Margin and profit / AI</div>
+<div class="m" style="position:absolute;right:66px;top:304px">ephraim-e-stiefel.github.io</div>
+<div style="{corner}right:40px;top:76px;border-width:2px 2px 0 0"></div>
+<div style="{corner}right:40px;bottom:40px;border-width:0 2px 2px 0"></div>
+</body></html>"""
+    shoot(html, str(ROOT / "assets" / "linkedin-banner.png"), 1584, 396)
+
+
 def final_rebuild():
     """Old version (rebuilt hero, 2026-12-12 afternoon), Ephraim found it "not ideal". Kept for reference."""
     a = ROOT / "assets"
@@ -192,6 +246,8 @@ def favicon(v):
 if __name__ == "__main__":
     if sys.argv[1] == "drafts":
         drafts(sys.argv[2])
+    elif sys.argv[1] == "banner":
+        banner()
     elif sys.argv[1] == "favicon":
         favicon(int(sys.argv[2]))
     else:
