@@ -4,6 +4,7 @@ Aufruf im Repo-Ordner:  python tools/build_pages.py
 Texte stehen unten in TEXT. Buchungslink: BOOKING_URL setzen, dann neu bauen.
 Kein Skript auf der Seite, keine Dritt-Ressourcen (CSP default-src 'none').
 """
+import hashlib
 import html
 import re
 from pathlib import Path
@@ -14,6 +15,11 @@ SITE = "https://ephraim-e-stiefel.github.io/"
 MAIL = "ephraim.e.stiefel@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/ephraim-e-stiefel-218512229/"
 UPDATED = "12.12.2026"
+
+# Cache-Busting: GitHub Pages laesst Browser style.css 10 Min. cachen. Ohne Versionsnummer zeigte ein Handy
+# am 12.12.2026 das neue HTML mit der alten CSS (kaputtes Layout). Die Nummer folgt dem Dateiinhalt.
+CSS_VER = hashlib.sha1((ROOT / "assets" / "style.css").read_bytes()).hexdigest()[:8]
+STATIC_PAGES = ["impressum.html", "privacy.html", "workspace.html"]  # handgeschrieben, nur der CSS-Link wird angepasst
 
 # Google-Kalender-Terminplan. Solange leer, oeffnet der Knopf eine Mail mit Betreff "Termin".
 BOOKING_URL = "https://calendar.app.google/MesAZ9YCL9pASjjz5"
@@ -248,7 +254,7 @@ def page(lang):
 <link rel="icon" href="{up}assets/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
 <link rel="preload" href="{up}assets/fonts/publicsans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{up}assets/style.css">
+<link rel="stylesheet" href="{up}assets/style.css?v={CSS_VER}">
 </head>
 <body class="home">
 <a class="skip" href="#main">{e(t["skip"])}</a>
@@ -414,3 +420,10 @@ if __name__ == "__main__":
     (ROOT / "en").mkdir(exist_ok=True)
     (ROOT / "en" / "index.html").write_text(REDIRECT_EN, encoding="utf-8", newline="\n")
     print("en/index.html -> Weiterleitung auf /")
+    for name in STATIC_PAGES:
+        p = ROOT / name
+        txt = p.read_text(encoding="utf-8")
+        new = re.sub(r'href="assets/style\.css(\?v=[0-9a-f]+)?"', f'href="assets/style.css?v={CSS_VER}"', txt)
+        if new != txt:
+            p.write_text(new, encoding="utf-8", newline="\n")
+        print(f"{name}: CSS-Link ?v={CSS_VER}")
