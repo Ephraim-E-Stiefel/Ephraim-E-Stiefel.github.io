@@ -72,7 +72,10 @@ p { margin: 0 0 1em; max-width: 62ch; }
 
 /* Hero */
 .hero { padding-top: 64px; }
-.hero .grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px; align-items: center; }
+.hero .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 300px); gap: 56px; align-items: center; }
+/* Seit 12.12.2026 in allen Sprachen wie DE: Titel in zwei Zeilen, Foto schmal. FR hat den laengsten Titel, daher kleiner. */
+.hero h1 .accent { display: block; }
+.hero h1:lang(fr) { font-size: clamp(2.1rem, 4.4vw, 3.3rem); }
 .photo { margin: 0; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; max-width: 360px; justify-self: end; border: 1px solid var(--rule); }
 .photo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 .photo figcaption { padding: 14px 18px 16px; border-top: 1px solid var(--rule); }
