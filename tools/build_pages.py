@@ -258,7 +258,7 @@ def page(lang):
       <p class="small gap-s">{e(t["hero_small"])}</p>
     </div>
     <figure class="photo">
-      <img src="{up}assets/ephraim-stiefel-weiss.jpg" width="400" height="400" alt="{e(t["photo_alt"])}">
+      <img src="{up}assets/ephraim-stiefel-portrait.jpg" width="400" height="400" alt="{e(t["photo_alt"])}">
       <figcaption><b>Ephraim Stiefel</b><span>{e(t["photo_role"])}</span><span>{e(t["photo_place"])}</span></figcaption>
     </figure>
   </div>
