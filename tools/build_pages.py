@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://ephraim-e-stiefel.github.io/"
 MAIL = "ephraim.e.stiefel@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/ephraim-e-stiefel-218512229/"
-UPDATED = "02.12.2026"
+UPDATED = "12.12.2026"
 
 # Google-Kalender-Terminplan. Solange leer, oeffnet der Knopf eine Mail mit Betreff "Termin".
 BOOKING_URL = "https://calendar.app.google/MesAZ9YCL9pASjjz5"
@@ -29,30 +29,31 @@ CSP = ("default-src 'none'; img-src 'self' data:; style-src 'self'; base-uri 'no
 
 # Aufbau seit 2.12.2026 (Coaching Laurent 30.11.): oben Herausforderung, Loesung, Nutzen aus Kundensicht.
 # Texte aus den One-Pagern (AIS-OS projects/geschaeftsstrategie/one-pager/). Keine Preise, keine versprochenen Zahlen.
+# Seit 12.12.2026 auf LinkedIn-Linie: "Transformation Partner | Digital Strategy & AI", keine Firmengroesse,
+# keine Region ausser Genf als Standort, kein "KMU" als Einschraenkung. Umsetzung als eine Karte, Betreuung nach Bedarf.
 TEXT = {
     "en": {
-        "title": "Ephraim Stiefel: transformation partner for SMEs",
-        "desc": "Transformation partner for SMEs in Geneva and Vaud. I help owner-run companies grow their margins by changing how they work, with AI as the tool. First call is free.",
+        "title": "Ephraim Stiefel: transformation partner, digital strategy and AI",
+        "desc": "Transformation partner for digital strategy and AI. I help companies earn more from the way they already work, with data and AI where it actually pays off. First call is free.",
         "skip": "Skip to content", "nav_label": "Sections", "lang_label": "Language",
         "nav": ["Challenge", "Solution", "Value", "About"],
         "book_short": "Book a call",
         "badge_free": "First call is free", "badge_lang": "English | French | German",
-        "h1": "Transformation partner for SMEs.", "h1_accent": "With AI as the tool.",
-        "lead": "I help owner-run companies with 10 to 50 people in Geneva and Vaud grow their margins by changing how they work.",
+        "h1": "Transformation partner.", "h1_accent": "Digital strategy and AI.",
+        "lead": "I help companies earn more from the way they already work, with data and AI where it actually pays off.",
         "btn_start": "Start a conversation", "btn_mail": "Send an email",
         "hero_small": "30 minutes, booked directly in my calendar.",
         "photo_alt": "Portrait of Ephraim Stiefel",
-        "photo_role": "Transformation partner, Geneva",
-        "ch_label": "Your challenge", "ch_h2": "Where does AI pay off in your company?",
-        "ch_p": ["AI is changing how small companies work. Most owners know that. The real question is a different one: where does it pay off in your company, where do you start, and what rules apply to your data?",
+        "photo_role": "Transformation partner", "photo_place": "Geneva",
+        "ch_label": "The challenge", "ch_h2": "Where does AI pay off in your company?",
+        "ch_p": ["AI is changing how companies work. Most leaders know that. The real question is a different one: where does it pay off in your company, where do you start, and what rules apply to your data?",
                  "In Switzerland, lack of know-how is the number one obstacle SMEs name (ZKB 2026). The software is not what is missing."],
-        "so_label": "My solution", "so_h2": "Understand. Change. Keep it running.",
-        "so_p": "I help SMEs grow their margins by changing how they work. First I understand how your business runs. Then I change what pays off. Then I make sure it keeps working. AI is my main tool, not the goal.",
+        "so_label": "The solution", "so_h2": "Understand. Change what pays off. Keep it running.",
+        "so_p": "I start by understanding how your business runs. Where does time get lost, and where is there profit potential to unlock? Then I change what needs changing and make sure it keeps working. AI is my main tool, not the goal.",
         "offers": [
             ("Diagnostic", "In one to two weeks, three concrete opportunities in your company with an estimated value, and a clear recommendation. The starting point for every project."),
-            ("Process automation", "Incoming supplier invoices are read automatically, checked against the order and prepared for your accounting. Your team only handles the exceptions. Your accounting software stays in place."),
-            ("Company AI assistant", "An AI that knows your documents, your products and the way you write. Set up in your own account, with clear rules."),
-            ("Monthly care", "I keep everything up to date, add new tasks and answer your team's questions."),
+            ("Implementation", "The solution that fits what we found: automating recurring processes, an AI assistant that knows your company, or better use of the data you already have. Built on your existing systems."),
+            ("Ongoing support, when needed", "Once it runs, I stay available: updates, new tasks, questions from your team. As much as you need, when you need it."),
         ],
         "so_note": "You decide after each step, and the price of each step is agreed in advance. Your existing systems stay in place. Nothing reaches your customers without a person on your team checking it first.",
         "va_label": "What you gain", "va_h2": "What changes for you.",
@@ -63,8 +64,9 @@ TEXT = {
         ],
         "va_note": "No promised figures. What is realistic for your company comes out of the diagnostic.",
         "ab_label": "About", "ab_h2": "Ephraim Stiefel, Geneva",
-        "ab_p": "I started in audit at PwC. Today I work on process and data projects at dsm-firmenich, an international group, and I am completing a Master's in Business Analytics at the University of Geneva. I run my own work every day on an AI system I built myself, and I bring the same approach to SMEs.",
-        "cv": [("Today", "Process and data projects at dsm-firmenich"), ("Before", "Audit at PwC"),
+        "ab_p": "I started in audit at PwC. Today I drive process and data projects at dsm-firmenich, an international group, and I am completing a Master's in Business Analytics at the University of Geneva. My own work runs every day on an AI system I built myself. That is the approach I bring to companies: digital strategy, process optimization and AI, measured by results.",
+        "cv": [("Focus", "Digital strategy, process optimization, AI"),
+               ("Today", "Process and data projects at dsm-firmenich"), ("Before", "Audit at PwC"),
                ("Languages", "English, French, German")],
         "linkedin": "LinkedIn profile",
         "ct_label": "Contact", "ct_h2": "Let's see what is worth doing in your company.",
@@ -76,28 +78,27 @@ TEXT = {
         "book_subject": "Book a 30-minute call",
     },
     "fr": {
-        "title": "Ephraim Stiefel : partenaire de transformation pour les PME",
-        "desc": "Partenaire de transformation pour les PME à Genève et dans le canton de Vaud. J'aide les entreprises à améliorer leurs marges en changeant leur façon de travailler, avec l'IA comme outil. Premier appel gratuit.",
+        "title": "Ephraim Stiefel : partenaire de transformation, stratégie digitale et IA",
+        "desc": "Partenaire de transformation en stratégie digitale et IA. J'aide les entreprises à gagner plus avec leur façon de travailler actuelle, grâce aux données et à l'IA, là où ça rapporte vraiment. Premier appel gratuit.",
         "skip": "Aller au contenu", "nav_label": "Sections", "lang_label": "Langue",
         "nav": ["Défi", "Solution", "Bénéfices", "À propos"],
         "book_short": "Prendre rendez-vous",
         "badge_free": "Premier appel gratuit", "badge_lang": "Français | English | Deutsch",
-        "h1": "Partenaire de transformation pour les PME.", "h1_accent": "Avec l'IA comme outil.",
-        "lead": "J'aide les PME de 10 à 50 personnes, à Genève et dans le canton de Vaud, à améliorer leurs marges en changeant leur façon de travailler.",
+        "h1": "Partenaire de transformation.", "h1_accent": "Stratégie digitale et IA.",
+        "lead": "J'aide les entreprises à gagner plus avec leur façon de travailler actuelle, grâce aux données et à l'IA, là où ça rapporte vraiment.",
         "btn_start": "Démarrer un échange", "btn_mail": "Envoyer un e-mail",
         "hero_small": "30 minutes, à réserver directement dans mon agenda.",
         "photo_alt": "Portrait d'Ephraim Stiefel",
-        "photo_role": "Partenaire de transformation, Genève",
-        "ch_label": "Votre défi", "ch_h2": "Où l'IA rapporte-t-elle chez vous ?",
-        "ch_p": ["L'IA change la façon dont les PME travaillent. La plupart des dirigeants le savent. La vraie question est ailleurs : où est-ce que ça rapporte chez vous, par où commencer, et avec quelles règles pour vos données ?",
+        "photo_role": "Partenaire de transformation", "photo_place": "Genève",
+        "ch_label": "Le défi", "ch_h2": "Où l'IA rapporte-t-elle chez vous ?",
+        "ch_p": ["L'IA change la façon dont les entreprises travaillent. La plupart des dirigeants le savent. La vraie question est ailleurs : où est-ce que ça rapporte chez vous, par où commencer, et avec quelles règles pour vos données ?",
                  "En Suisse, le manque de savoir-faire est l'obstacle numéro un cité par les PME (ZKB 2026). Ce n'est pas le logiciel qui manque."],
-        "so_label": "Ma solution", "so_h2": "Comprendre. Changer. Faire durer.",
-        "so_p": "J'aide les PME à améliorer leurs marges en changeant la façon dont elles travaillent. D'abord je comprends comment votre entreprise fonctionne. Ensuite je change ce qui rapporte. Puis je m'assure que ça tient dans la durée. L'IA est mon outil principal, pas une fin en soi.",
+        "so_label": "La solution", "so_h2": "Comprendre. Changer ce qui rapporte. Faire durer.",
+        "so_p": "Je commence par comprendre comment votre entreprise fonctionne. Où se perd le temps, et où se trouve un potentiel de profit à exploiter ? Ensuite je change ce qui doit changer et je m'assure que ça tient dans la durée. L'IA est mon outil principal, pas une fin en soi.",
         "offers": [
             ("Diagnostic", "En une à deux semaines, trois opportunités concrètes chez vous, chiffrées, et une recommandation claire. Point de départ de tout projet."),
-            ("Automatisation des processus", "Les factures fournisseurs sont lues automatiquement, comparées à la commande et préparées pour votre comptabilité. Votre équipe ne traite que les exceptions. Votre logiciel comptable reste en place."),
-            ("IA d'entreprise", "Une IA qui connaît vos documents, vos produits et votre façon d'écrire. Installée dans votre propre compte, avec des règles claires."),
-            ("Suivi mensuel", "Je garde le tout à jour, j'ajoute de nouvelles tâches et je réponds aux questions de votre équipe."),
+            ("Mise en œuvre", "La solution qui correspond à ce que nous avons trouvé : automatiser des processus récurrents, une IA qui connaît votre entreprise, ou mieux exploiter les données que vous avez déjà. Construite sur vos systèmes existants."),
+            ("Suivi, selon vos besoins", "Une fois que tout tourne, je reste disponible : mises à jour, nouvelles tâches, questions de votre équipe. Autant que nécessaire, quand vous en avez besoin."),
         ],
         "so_note": "Vous décidez après chaque étape, et le prix de chaque étape est convenu à l'avance. Vos systèmes existants restent en place. Rien ne part chez vos clients sans qu'une personne de votre équipe l'ait vérifié.",
         "va_label": "Ce que vous y gagnez", "va_h2": "Ce qui change pour vous.",
@@ -108,8 +109,9 @@ TEXT = {
         ],
         "va_note": "Aucun chiffre promis. Ce qui est réaliste pour votre entreprise ressort du diagnostic.",
         "ab_label": "À propos", "ab_h2": "Ephraim Stiefel, Genève",
-        "ab_p": "J'ai commencé dans l'audit chez PwC. Aujourd'hui, je mène des projets de processus et de données chez dsm-firmenich, un groupe international, et je termine un master en Business Analytics à l'Université de Genève. J'organise mon propre travail chaque jour avec un système d'IA que j'ai construit moi-même, et j'applique la même approche aux PME.",
-        "cv": [("Aujourd'hui", "Projets de processus et de données chez dsm-firmenich"), ("Avant", "Audit chez PwC"),
+        "ab_p": "J'ai commencé dans l'audit chez PwC. Aujourd'hui, je mène des projets de processus et de données chez dsm-firmenich, un groupe international, et je termine un master en Business Analytics à l'Université de Genève. Mon propre travail tourne chaque jour sur un système d'IA que j'ai construit moi-même. C'est cette approche que j'apporte aux entreprises : stratégie digitale, optimisation des processus et IA, mesurées par les résultats.",
+        "cv": [("Focus", "Stratégie digitale, optimisation des processus, IA"),
+               ("Aujourd'hui", "Projets de processus et de données chez dsm-firmenich"), ("Avant", "Audit chez PwC"),
                ("Langues", "Français, allemand, anglais")],
         "linkedin": "Profil LinkedIn",
         "ct_label": "Contact", "ct_h2": "Voyons ce qui vaut la peine chez vous.",
@@ -121,28 +123,27 @@ TEXT = {
         "book_subject": "Rendez-vous de 30 minutes",
     },
     "de": {
-        "title": "Ephraim Stiefel: Transformationspartner für KMU",
-        "desc": "Transformationspartner für KMU in Genf und der Waadt. Ich helfe Firmen, ihre Marge zu steigern, indem wir ändern, wie sie arbeiten, mit KI als Werkzeug. Das erste Gespräch ist kostenlos.",
+        "title": "Ephraim Stiefel: Transformationspartner, Digitalstrategie und KI",
+        "desc": "Transformationspartner für Digitalstrategie und KI. Ich helfe Firmen, mehr aus der Art zu verdienen, wie sie heute schon arbeiten, mit Daten und KI dort, wo es sich wirklich lohnt. Das erste Gespräch ist kostenlos.",
         "skip": "Zum Inhalt", "nav_label": "Abschnitte", "lang_label": "Sprache",
         "nav": ["Herausforderung", "Lösung", "Nutzen", "Über mich"],
         "book_short": "Termin buchen",
         "badge_free": "Erstes Gespräch kostenlos", "badge_lang": "Deutsch | Français | English",
-        "h1": "Transformationspartner für KMU.", "h1_accent": "Mit KI als Werkzeug.",
-        "lead": "Ich helfe inhabergeführten Firmen mit 10 bis 50 Personen in Genf und der Waadt, ihre Marge zu steigern, indem wir ändern, wie sie arbeiten.",
+        "h1": "Transformationspartner.", "h1_accent": "Digitalstrategie und KI.",
+        "lead": "Ich helfe Firmen, mehr aus der Art zu verdienen, wie sie heute schon arbeiten, mit Daten und KI dort, wo es sich wirklich lohnt.",
         "btn_start": "Gespräch starten", "btn_mail": "Mail schreiben",
         "hero_small": "30 Minuten, direkt in meinem Kalender gebucht.",
         "photo_alt": "Porträt von Ephraim Stiefel",
-        "photo_role": "Transformationspartner, Genf",
-        "ch_label": "Ihre Herausforderung", "ch_h2": "Wo lohnt sich KI in Ihrer Firma?",
-        "ch_p": ["KI verändert, wie kleine Firmen arbeiten. Das wissen die meisten Inhaber. Die eigentliche Frage ist eine andere: Wo bringt es in Ihrer Firma etwas, wo fangen Sie an, und welche Regeln gelten für Ihre Daten?",
+        "photo_role": "Transformationspartner", "photo_place": "Genf",
+        "ch_label": "Die Herausforderung", "ch_h2": "Wo lohnt sich KI in Ihrer Firma?",
+        "ch_p": ["KI verändert, wie Firmen arbeiten. Das wissen die meisten Führungskräfte. Die eigentliche Frage ist eine andere: Wo bringt es in Ihrer Firma etwas, wo fangen Sie an, und welche Regeln gelten für Ihre Daten?",
                  "In der Schweiz nennen KMU fehlendes Know-how als Hindernis Nummer eins (ZKB 2026). Es fehlt nicht an der Software."],
-        "so_label": "Meine Lösung", "so_h2": "Verstehen. Ändern. Am Laufen halten.",
-        "so_p": "Ich helfe KMU, ihre Marge zu steigern, indem wir ändern, wie sie arbeiten. Zuerst verstehe ich, wie Ihre Firma läuft. Dann ändere ich, was sich lohnt. Dann sorge ich dafür, dass es läuft. KI ist mein Hauptwerkzeug, nicht das Ziel.",
+        "so_label": "Die Lösung", "so_h2": "Verstehen. Ändern, was sich lohnt. Am Laufen halten.",
+        "so_p": "Zuerst verstehe ich, wie Ihre Firma läuft. Wo geht Zeit verloren, und wo liegt Gewinnpotenzial, das sich heben lässt? Dann ändere ich, was sich ändern muss, und sorge dafür, dass es läuft. KI ist mein Hauptwerkzeug, nicht das Ziel.",
         "offers": [
             ("KI-Check", "In ein bis zwei Wochen drei konkrete Chancen in Ihrer Firma mit geschätztem Wert, und eine klare Empfehlung. Der Einstieg in jedes Projekt."),
-            ("Prozessautomatisierung", "Eingehende Lieferantenrechnungen werden automatisch gelesen, mit der Bestellung abgeglichen und für die Buchhaltung vorbereitet. Ihr Team bearbeitet nur noch die Ausnahmen. Ihre Buchhaltungssoftware bleibt."),
-            ("Firmen-KI", "Eine KI, die Ihre Dokumente, Ihre Produkte und Ihren Schreibstil kennt. Eingerichtet in Ihrem eigenen Konto, mit klaren Regeln."),
-            ("Monatliche Betreuung", "Ich halte alles aktuell, ergänze neue Aufgaben und beantworte die Fragen Ihres Teams."),
+            ("Umsetzung", "Die Lösung, die zum Ergebnis passt: wiederkehrende Abläufe automatisieren, eine KI, die Ihre Firma kennt, oder die Daten besser nutzen, die Sie schon haben. Aufgebaut auf Ihren bestehenden Systemen."),
+            ("Betreuung nach Bedarf", "Wenn alles läuft, bleibe ich ansprechbar: Updates, neue Aufgaben, Fragen Ihres Teams. So viel, wie Sie brauchen, wenn Sie es brauchen."),
         ],
         "so_note": "Sie entscheiden nach jedem Schritt, und der Preis jedes Schritts wird vorher vereinbart. Ihre bestehenden Systeme bleiben. Nichts geht an Ihre Kunden, ohne dass jemand aus Ihrem Team es vorher geprüft hat.",
         "va_label": "Ihr Nutzen", "va_h2": "Was sich für Sie ändert.",
@@ -153,8 +154,9 @@ TEXT = {
         ],
         "va_note": "Keine versprochenen Zahlen. Was für Ihre Firma realistisch ist, zeigt der KI-Check.",
         "ab_label": "Über mich", "ab_h2": "Ephraim Stiefel, Genf",
-        "ab_p": "Ich komme aus der Wirtschaftsprüfung bei PwC. Heute setze ich bei dsm-firmenich, einem internationalen Konzern, Prozess- und Datenprojekte um und schliesse einen Master in Business Analytics an der Universität Genf ab. Meine eigene Arbeit läuft jeden Tag über ein KI-System, das ich selbst gebaut habe. Diesen Ansatz bringe ich in KMU.",
-        "cv": [("Heute", "Prozess- und Datenprojekte bei dsm-firmenich"), ("Davor", "Wirtschaftsprüfung bei PwC"),
+        "ab_p": "Ich komme aus der Wirtschaftsprüfung bei PwC. Heute setze ich bei dsm-firmenich, einem internationalen Konzern, Prozess- und Datenprojekte um und schliesse einen Master in Business Analytics an der Universität Genf ab. Meine eigene Arbeit läuft jeden Tag über ein KI-System, das ich selbst gebaut habe. Diesen Ansatz bringe ich in Firmen: Digitalstrategie, Prozessoptimierung und KI, gemessen an Ergebnissen.",
+        "cv": [("Fokus", "Digitalstrategie, Prozessoptimierung, KI"),
+               ("Heute", "Prozess- und Datenprojekte bei dsm-firmenich"), ("Davor", "Wirtschaftsprüfung bei PwC"),
                ("Sprachen", "Deutsch, Französisch, Englisch")],
         "linkedin": "LinkedIn-Profil",
         "ct_label": "Kontakt", "ct_h2": "Schauen wir, was sich in Ihrer Firma lohnt.",
@@ -257,7 +259,7 @@ def page(lang):
     </div>
     <figure class="photo">
       <img src="{up}assets/ephraim-stiefel-weiss.jpg" width="400" height="400" alt="{e(t["photo_alt"])}">
-      <figcaption><b>Ephraim Stiefel</b><span>{e(t["photo_role"])}</span></figcaption>
+      <figcaption><b>Ephraim Stiefel</b><span>{e(t["photo_role"])}</span><span>{e(t["photo_place"])}</span></figcaption>
     </figure>
   </div>
 </section>
@@ -275,7 +277,7 @@ def page(lang):
     <p class="label">{e(t["so_label"])}</p>
     <h2>{e(t["so_h2"])}</h2>
     <p>{e(t["so_p"])}</p>
-    <ol class="cards cards-2">
+    <ol class="cards">
 {offers}
     </ol>
     <p class="note">{e(t["so_note"])}</p>
