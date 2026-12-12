@@ -1,4 +1,4 @@
-"""Baut die drei Sprachseiten aus einer Vorlage: / (EN), /fr/, /de/, dazu die Weiterleitung /en/ -> /.
+"""Baut die drei Sprachseiten aus einer Vorlage: / (EN), /fr/, /de/, dazu die Weiterleitung /en/ -> /. Layout seit 12.12.2026: Swiss editorial grid.
 
 Aufruf im Repo-Ordner:  python tools/build_pages.py
 Texte stehen unten in TEXT. Buchungslink: BOOKING_URL setzen, dann neu bauen.
@@ -185,6 +185,13 @@ def rel(frm, to):
     return (up + PATHS[to]) or "./"
 
 
+# Seit 12.12.2026 (Abend): Layout "Swiss editorial grid" mit technischen Annotationen.
+# Texte unveraendert. Bewegung nur per CSS (Scroll-Timelines mit @supports, sonst statisch), kein Skript.
+# Rein dekorative Zusaetze (Nummern, Koordinaten, "Nr. 1", Fig. 01) tragen aria-hidden.
+STAT = {"en": "No. 1", "fr": "N° 1", "de": "Nr. 1"}
+COORD = "GVA 46.2044° N / 6.1432° E"
+
+
 def page(lang):
     t = TEXT[lang]
     up = "../" if PATHS[lang] else ""
@@ -201,20 +208,29 @@ def page(lang):
             langs.append(f'<span aria-current="page" title="{NAMES[l]}">{l.upper()}</span>')
         else:
             langs.append(f'<a href="{rel(lang, l)}" hreflang="{l}" lang="{l}" title="{NAMES[l]}">{l.upper()}</a>')
-    menu = "".join(f'<a href="#{i}">{e(n)}</a>' for i, n in zip(ids, t["nav"]))
+    menu = "".join(f'<a href="#{i}"><i aria-hidden="true">0{n}</i>{e(name)}</a>'
+                   for n, (i, name) in enumerate(zip(ids, t["nav"]), 1))
 
-    challenge = "\n".join(f"    <p>{e(p)}</p>" for p in t["ch_p"])
+    def head(n, label):
+        return (f'<div class="sec-head rv"><span class="idx" aria-hidden="true">0{n}</span>'
+                f'<p class="label">{e(label)}</p></div>')
+
+    ch1, ch2 = t["ch_p"]
     offers = "\n".join(
-        f'      <li class="card"><span class="num">0{n}</span><h3>{e(h)}</h3><p>{e(p)}</p></li>'
+        f'        <li class="step rv"><span class="step-n" aria-hidden="true">0{n}</span>'
+        f'<div><h3>{e(h)}</h3><p>{e(p)}</p></div></li>'
         for n, (h, p) in enumerate(t["offers"], 1))
     values = "\n".join(
-        f'      <li class="card"><span class="mark"></span><h3>{e(h)}</h3><p>{e(p)}</p></li>' for h, p in t["values"])
-    cv = "\n".join(f"        <li><b>{e(k)}</b><span>{e(v)}</span></li>" for k, v in t["cv"])
+        f'      <li class="col rv d{n}"><span class="col-n" aria-hidden="true">{chr(64 + n)}</span>'
+        f'<h3>{e(h)}</h3><p>{e(p)}</p></li>'
+        for n, (h, p) in enumerate(t["values"], 1))
+    cv = "\n".join(f'        <li class="rv d{n}"><b>{e(k)}</b><span>{e(v)}</span></li>'
+                   for n, (k, v) in enumerate(t["cv"], 1))
 
     def buttons():
         # Hauptknopf "Start a conversation" = Buchungslink (Laurent 30.11.), Mail als zweiter Weg.
         return (f'<a class="btn book" href="{book}"{book_attr}>{e(t["btn_start"])}</a>\n'
-                f'        <a class="btn btn-outline" href="{mail}">{e(t["btn_mail"])}</a>')
+                f'        <a class="btn btn-ghost" href="{mail}">{e(t["btn_mail"])}</a>')
 
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -223,6 +239,7 @@ def page(lang):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#143d32">
 <title>{e(t["title"])}</title>
 <meta name="description" content="{e(t["desc"])}">
 <link rel="canonical" href="{SITE}{PATHS[lang]}">
@@ -230,103 +247,126 @@ def page(lang):
 <link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{up}assets/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
+<link rel="preload" href="{up}assets/fonts/publicsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}assets/style.css">
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">{e(t["skip"])}</a>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./">Ephraim Stiefel</a>
+    <a class="brand" href="./"><img src="{up}assets/favicon.svg" width="26" height="26" alt="">Ephraim Stiefel</a>
     <nav class="menu" aria-label="{e(t["nav_label"])}">{menu}</nav>
     <nav class="lang" aria-label="{e(t["lang_label"])}">{"".join(langs)}</nav>
-    <a class="btn book" href="{book}"{book_attr}>{e(t["book_short"])}</a>
+    <a class="btn btn-sm book" href="{book}"{book_attr}>{e(t["book_short"])}</a>
   </div>
+  <span class="progress" aria-hidden="true"></span>
 </header>
 
 <main id="main">
 
 <section class="hero">
-  <div class="wrap grid">
-    <div>
-      <p class="badge"><strong>{e(t["badge_free"])}</strong><span aria-hidden="true">·</span><strong>{e(t["badge_lang"])}</strong></p>
-      <h1>{e(t["h1"])} <span class="accent">{e(t["h1_accent"])}</span></h1>
-      <p class="lead">{e(t["lead"])}</p>
-      <div class="cta">
-        {buttons()}
-      </div>
-      <p class="small gap-s">{e(t["hero_small"])}</p>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="meta in in1">
+      <p class="badge"><strong>{e(t["badge_free"])}</strong><span aria-hidden="true">/</span><strong>{e(t["badge_lang"])}</strong></p>
+      <span class="coord" aria-hidden="true">{COORD}</span>
     </div>
-    <figure class="photo">
-      <img src="{up}assets/ephraim-stiefel-portrait.jpg" width="400" height="400" alt="{e(t["photo_alt"])}">
-      <figcaption><b>Ephraim Stiefel</b><span>{e(t["photo_role"])}</span><span>{e(t["photo_place"])}</span></figcaption>
-    </figure>
+    <h1><span class="line"><span>{e(t["h1"])}</span></span> <span class="line accent"><span>{e(t["h1_accent"])}</span></span></h1>
+    <div class="hero-grid">
+      <div class="hero-copy in in4">
+        <p class="lead">{e(t["lead"])}</p>
+        <div class="cta">
+        {buttons()}
+        </div>
+        <p class="small">{e(t["hero_small"])}</p>
+      </div>
+      <figure class="photo in in5">
+        <div class="frame"><img src="{up}assets/ephraim-stiefel-portrait.jpg" width="400" height="400" alt="{e(t["photo_alt"])}" fetchpriority="high"></div>
+        <figcaption><span class="fig" aria-hidden="true">Fig. 01</span><b>Ephraim Stiefel</b><span>{e(t["photo_role"])}</span><span>{e(t["photo_place"])}</span></figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
-<section id="challenge" class="alt">
+<section id="challenge" class="zone-soft">
   <div class="wrap">
-    <p class="label">{e(t["ch_label"])}</p>
-    <h2>{e(t["ch_h2"])}</h2>
-{challenge}
+    {head(1, t["ch_label"])}
+    <div class="split">
+      <h2 class="rv">{e(t["ch_h2"])}</h2>
+      <div>
+        <p class="rv d1">{e(ch1)}</p>
+        <div class="stat rv d2"><span class="stat-n" aria-hidden="true">{STAT[lang]}</span><p>{e(ch2)}</p></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="solution">
+<section id="solution" class="zone-dark">
   <div class="wrap">
-    <p class="label">{e(t["so_label"])}</p>
-    <h2>{e(t["so_h2"])}</h2>
-    <p>{e(t["so_p"])}</p>
-    <ol class="cards">
+    {head(2, t["so_label"])}
+    <div class="pin-grid">
+      <div class="pin">
+        <h2 class="rv">{e(t["so_h2"])}</h2>
+        <p class="rv d1">{e(t["so_p"])}</p>
+      </div>
+      <ol class="steps">
 {offers}
-    </ol>
-    <p class="note">{e(t["so_note"])}</p>
+      </ol>
+    </div>
+    <p class="note rv">{e(t["so_note"])}</p>
   </div>
 </section>
 
-<section id="value" class="alt">
+<section id="value">
   <div class="wrap">
-    <p class="label">{e(t["va_label"])}</p>
-    <h2>{e(t["va_h2"])}</h2>
-    <ul class="cards">
+    {head(3, t["va_label"])}
+    <h2 class="rv">{e(t["va_h2"])}</h2>
+    <ul class="cols">
 {values}
     </ul>
-    <p class="note">{e(t["va_note"])}</p>
+    <p class="note rv">{e(t["va_note"])}</p>
   </div>
 </section>
 
-<section id="about">
-  <div class="wrap about">
-    <div>
-      <p class="label">{e(t["ab_label"])}</p>
-      <h2>{e(t["ab_h2"])}</h2>
-      <p>{e(t["ab_p"])}</p>
-      <p><a href="{LINKEDIN}" rel="noopener">{e(t["linkedin"])}</a></p>
-    </div>
-    <ul class="cv">
-{cv}
-    </ul>
-  </div>
-</section>
-
-<section id="contact">
+<section id="about" class="zone-soft">
   <div class="wrap">
-    <div class="contact-card">
-      <p class="label">{e(t["ct_label"])}</p>
-      <h2>{e(t["ct_h2"])}</h2>
-      <p>{e(t["ct_p"])}</p>
-      <p>{e(t["ct_p2"])}</p>
-      <div class="cta">
-        {buttons()}
+    {head(4, t["ab_label"])}
+    <div class="about">
+      <div>
+        <h2 class="rv">{e(t["ab_h2"])}</h2>
+        <p class="rv d1">{e(t["ab_p"])}</p>
+        <p class="rv d2"><a class="arrow" href="{LINKEDIN}" rel="noopener">{e(t["linkedin"])}</a></p>
       </div>
-      <p class="small gap-m"><a href="mailto:{MAIL}">{MAIL}</a></p>
+      <ul class="cv">
+{cv}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="zone-ink">
+  <div class="wrap">
+    {head(5, t["ct_label"])}
+    <h2 class="big">{e(t["ct_h2"])}</h2>
+    <div class="contact-grid">
+      <div class="rv">
+        <p>{e(t["ct_p"])}</p>
+        <p>{e(t["ct_p2"])}</p>
+      </div>
+      <div class="rv d1">
+        <div class="cta">
+        {buttons()}
+        </div>
+        <p class="small"><a href="mailto:{MAIL}">{MAIL}</a></p>
+      </div>
     </div>
   </div>
 </section>
 
 </main>
 
-<footer>
+<footer class="zone-ink">
   <div class="wrap">
     <span>© 2026 Ephraim Stiefel</span>
     <nav aria-label="{e(t["legal"])}">
@@ -359,7 +399,7 @@ REDIRECT_EN = f"""<!doctype html>
 
 
 def visible_words(doc):
-    body = doc.split("<body>", 1)[1]
+    body = re.split(r"<body[^>]*>", doc, maxsplit=1)[1]
     body = re.sub(r"<[^>]+>", " ", body)
     return len(html.unescape(body).split())
 
