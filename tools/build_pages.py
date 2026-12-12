@@ -60,7 +60,7 @@ TEXT = {
         "so_label": "The solution", "so_h2": "Understand. Change what pays off. Keep it running.",
         "so_p": "I start by understanding how your business runs. Where does time get lost, and where is there profit potential to unlock? Sometimes it sits in a process, sometimes in pricing and margins or in data you already have but barely use. Then I change what needs changing and make sure it keeps working. Data and AI are my main tools, not the goal.",
         "offers": [
-            ("Diagnostic", "In one to two weeks, three concrete opportunities in your company, on the cost side and on the revenue side, each with an estimated value, and a clear recommendation. The starting point for every project."),
+            ("Diagnostic", "In one to two weeks, an opportunity map of your company: where time, cost and margin can be gained, on the cost side and on the revenue side, each opportunity with an estimated value, and a clear recommendation on where to start. The starting point for every project."),
             ("Implementation", "The solution that fits what we found: automating recurring processes, an AI assistant that knows your company, or other data solutions for margin and profit growth. Built on your existing systems."),
             ("Ongoing support, when needed", "Once it runs, I stay available: updates, new tasks, questions from your team. As much as you need, when you need it."),
         ],
@@ -106,7 +106,7 @@ TEXT = {
         "so_label": "La solution", "so_h2": "Comprendre. Changer ce qui rapporte. Faire durer.",
         "so_p": "Je commence par comprendre comment votre entreprise fonctionne. Où se perd le temps, et où se trouve un potentiel de profit à exploiter ? Parfois il est dans un processus, parfois dans les prix et les marges, ou dans des données que vous avez déjà sans vraiment les utiliser. Ensuite je change ce qui doit changer et je m'assure que ça tient dans la durée. Les données et l'IA sont mes outils principaux, pas une fin en soi.",
         "offers": [
-            ("Diagnostic", "En une à deux semaines, trois opportunités concrètes chez vous, côté coûts comme côté revenus, chacune chiffrée, et une recommandation claire. Point de départ de tout projet."),
+            ("Diagnostic", "En une à deux semaines, une cartographie des opportunités de votre entreprise : où gagner du temps, réduire les coûts et améliorer la marge, côté coûts comme côté revenus, chaque opportunité chiffrée, et une recommandation claire sur où commencer. Point de départ de tout projet."),
             ("Mise en œuvre", "La solution qui correspond à ce que nous avons trouvé : automatiser des processus récurrents, une IA qui connaît votre entreprise, ou d'autres solutions basées sur les données pour faire progresser la marge et le profit. Construite sur vos systèmes existants."),
             ("Suivi, selon vos besoins", "Une fois que tout tourne, je reste disponible : mises à jour, nouvelles tâches, questions de votre équipe. Autant que nécessaire, quand vous en avez besoin."),
         ],
@@ -152,7 +152,7 @@ TEXT = {
         "so_label": "Die Lösung", "so_h2": "Verstehen. Ändern, was sich lohnt. Am Laufen halten.",
         "so_p": "Zuerst verstehe ich, wie Ihre Firma läuft. Wo geht Zeit verloren, und wo liegt Gewinnpotenzial, das sich heben lässt? Manchmal steckt es in einem Ablauf, manchmal in Preisen und Margen oder in Daten, die schon da sind, aber kaum genutzt werden. Dann ändere ich, was sich ändern muss, und sorge dafür, dass es läuft. Daten und KI sind meine Hauptwerkzeuge, nicht das Ziel.",
         "offers": [
-            ("KI-Check", "In ein bis zwei Wochen drei konkrete Chancen in Ihrer Firma, auf der Kosten- wie auf der Umsatzseite, jeweils mit geschätztem Wert, und eine klare Empfehlung. Der Einstieg in jedes Projekt."),
+            ("KI-Check", "In ein bis zwei Wochen eine Opportunity Map Ihrer Firma: wo sich Zeit, Kosten und Marge gewinnen lassen, auf der Kosten- wie auf der Umsatzseite, jede Chance mit geschätztem Wert, und eine klare Empfehlung, wo Sie anfangen. Der Einstieg in jedes Projekt."),
             ("Umsetzung", "Die Lösung, die zum Ergebnis passt: wiederkehrende Abläufe automatisieren, eine KI, die Ihre Firma kennt, oder andere Datenlösungen für mehr Marge und Gewinn. Aufgebaut auf Ihren bestehenden Systemen."),
             ("Betreuung nach Bedarf", "Wenn alles läuft, bleibe ich ansprechbar: Updates, neue Aufgaben, Fragen Ihres Teams. So viel, wie Sie brauchen, wenn Sie es brauchen."),
         ],
