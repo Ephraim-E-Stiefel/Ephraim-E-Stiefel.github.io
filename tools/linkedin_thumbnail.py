@@ -5,7 +5,7 @@ own drawing). The centre motif replaces the Aesculapian staff with a business sy
 Rendered with headless Chrome, no extra installs.
 
     python tools/linkedin_thumbnail.py drafts OUT_DIR    # three emblem variants side by side
-    python tools/linkedin_thumbnail.py final             # assets/linkedin-featured.png, text only in Public Sans
+    python tools/linkedin_thumbnail.py final [ZOOM PAD]  # assets/linkedin-featured.png = screenshot of the real hero (index.html)
     python tools/linkedin_thumbnail.py favicon V         # assets/favicon.svg, favicon-48.png, apple-touch-icon.png
 """
 import math
@@ -106,19 +106,71 @@ def drafts(out_dir):
     render(BASE + "".join(body) + "</body></html>", str(pathlib.Path(out_dir) / "emblem-varianten.png"), 1300, 560)
 
 
-def final():
-    """Text only in Public Sans (the website font), no emblem (Ephraim 2026-12-12)."""
-    font = (ROOT / "assets" / "fonts" / "publicsans-latin.woff2").as_uri()
+HERO_CSS = """<style>
+header.top, .skip, main > section:not(.hero), footer { display: none !important; }
+html { zoom: %s; }
+body { overflow: hidden; }
+.hero { min-height: 0 !important; padding-top: %spx !important; padding-bottom: 0 !important; }
+.in, .line > span, .rv { animation: none !important; opacity: 1 !important; transform: none !important; clip-path: none !important; }
+</style>
+</head>"""
+
+
+def final(zoom="0.76", pad="30"):
+    """Since 2026-12-12 (evening): a photo of the real website hero, not a rebuild. Ephraim: "look at the website,
+    looks better there". Takes index.html (night blue, no logo), hides the header, scales it to 1200x627.
+    Served through a throwaway local web server so fonts and relative paths load like on the live site."""
+    import functools, http.server, re, threading
+    src = (ROOT / "index.html").read_text(encoding="utf-8")
+    src = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>\n', "", src)  # CSP would block the extra <style>
+    src = src.replace("</head>", HERO_CSS % (zoom, pad), 1)
+    tmp = ROOT / "_linkedin_hero.html"
+    tmp.write_text(src, encoding="utf-8")
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT))
+    handler.log_message = lambda *a: None
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    out = ROOT / "assets" / "linkedin-featured.png"
+    try:
+        with tempfile.TemporaryDirectory() as prof:
+            subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={prof}",
+                            "--virtual-time-budget=4000", "--window-size=1200,627", f"--screenshot={out}",
+                            f"http://127.0.0.1:{srv.server_address[1]}/_linkedin_hero.html"],
+                           check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    finally:
+        srv.shutdown()
+        tmp.unlink()
+    print(out)
+
+
+def final_rebuild():
+    """Old version (rebuilt hero, 2026-12-12 afternoon), Ephraim found it "not ideal". Kept for reference."""
+    a = ROOT / "assets"
+    font = (a / "fonts" / "publicsans-latin.woff2").as_uri()
+    photo = (a / "ephraim-stiefel-portrait.jpg").as_uri()
+    logo = (a / "favicon.svg").as_uri()
+    mono = "ui-monospace,'Cascadia Mono',Consolas,monospace"
+    grid = "".join(f"<div style='position:absolute;top:0;bottom:0;left:{60 + i * 120}px;width:1px;background:rgba(110,165,235,.07)'></div>" for i in range(10))
+    corner = "position:absolute;width:22px;height:22px;border-color:#a8dcff;border-style:solid;"
     html = ("<html><head><style>@font-face{font-family:'Public Sans';font-weight:100 900;"
             f"src:url('{font}') format('woff2')}}</style></head>"
-            f"<body style=\"margin:0;background:{GREEN};font-family:'Public Sans',sans-serif;color:{WHITE}\">"
-            "<div style='position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 120px'>"
-            "<div style='font-size:96px;font-weight:700;letter-spacing:-.025em;line-height:1.05'>Ephraim Stiefel</div>"
-            f"<div style='width:96px;height:5px;background:{MINT};margin:38px 0 34px'></div>"
-            "<div style='font-size:50px;font-weight:500;letter-spacing:-.01em'>Transformation partner</div>"
-            "<div style='font-size:32px;font-weight:400;opacity:.75;margin-top:14px'>Digital strategy and AI</div>"
-            "</div></body></html>")
-    render(html, str(ROOT / "assets" / "linkedin-featured.png"), 1200, 627)
+            f"<body style=\"margin:0;width:1200px;height:627px;position:relative;overflow:hidden;background:#070b14;font-family:'Public Sans',sans-serif;color:#e6edf7\">"
+            f"{grid}"
+            f"<div style='position:absolute;left:60px;top:52px;display:flex;align-items:center;gap:16px;font-size:30px;font-weight:700;letter-spacing:-.01em'>"
+            f"Ephraim Stiefel</div>"
+            f"<div style='position:absolute;left:60px;top:200px;font-size:76px;line-height:1.02;letter-spacing:-.035em'>"
+            f"<div style='font-weight:800'>Transformation<br>partner.</div>"
+            f"<div style='font-weight:300;color:#5fb4ff;margin-top:10px'>Digital strategy and AI.</div></div>"
+            f"<div style='position:absolute;left:60px;right:60px;bottom:52px;border-top:1px solid rgba(157,176,201,.35);padding-top:18px;"
+            f"display:flex;justify-content:space-between;font:15px {mono};letter-spacing:.06em;color:#9db0c9'>"
+            "<span>FIRST CALL IS FREE / EN / FR / DE</span><span>GVA 46.2044&deg; N / 6.1432&deg; E</span></div>"
+            "<div style='position:absolute;left:820px;top:120px;width:300px;height:340px'>"
+            f"<img src='{photo}' style='position:absolute;inset:18px;width:264px;height:304px;object-fit:cover'>"
+            f"<div style='{corner}left:0;top:0;border-width:2px 0 0 2px'></div><div style='{corner}right:0;top:0;border-width:2px 2px 0 0'></div>"
+            f"<div style='{corner}left:0;bottom:0;border-width:0 0 2px 2px'></div><div style='{corner}right:0;bottom:0;border-width:0 2px 2px 0'></div>"
+            f"<div style='position:absolute;left:18px;top:350px;font:13px {mono};letter-spacing:.08em;color:#9db0c9'>FIG. 01 &nbsp;EPHRAIM STIEFEL, GENEVA</div></div>"
+            "</body></html>")
+    render(html, str(a / "linkedin-featured.png"), 1200, 627)
 
 
 def favicon_svg(v):
@@ -143,4 +195,4 @@ if __name__ == "__main__":
     elif sys.argv[1] == "favicon":
         favicon(int(sys.argv[2]))
     else:
-        final()
+        final(*sys.argv[2:4])

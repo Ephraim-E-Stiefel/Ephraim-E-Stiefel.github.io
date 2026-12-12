@@ -1,0 +1,62 @@
+/* Variante "Nachtblau": wird NACH style.css geladen und ueberschreibt nur Farben. Layout bleibt identisch.
+   Seit 12.12.2026 Hauptseite: auf allen Seiten eingebunden (tools/build_pages.py), Gruen nur unter /green/. Kein Glow, keine Neon-Effekte.
+   Kontrast (WCAG AA): Text #e6edf7 auf #070b14 ca. 16:1, Nebentext #9db0c9 ca. 8:1, Akzent #5fb4ff ca. 9:1,
+   dunkle Knopfschrift #04101f auf #5fb4ff ca. 8.5:1. */
+:root {
+  --bg: #070b14;
+  --bg-soft: #0b1220;
+  --ink: #e6edf7;
+  --ink-soft: #9db0c9;
+  --rule: rgba(120, 170, 235, .16);
+  --rule-strong: rgba(150, 195, 245, .42);
+  --grid: rgba(110, 165, 235, .07);
+  --accent: #5fb4ff;
+  --accent-hover: #9bd1ff;
+  --accent-tint: #0f2244;
+  --signal: #a8dcff;
+  --dark: #0f2244;
+  --ink-zone: #03060c;
+  --on-dark: #e6edf7;
+  --on-dark-soft: rgba(230, 237, 247, .76);
+  --rule-dark: rgba(140, 190, 245, .22);
+  --btn-text: #04101f;
+  color-scheme: dark;
+}
+
+::selection { background: var(--accent); color: var(--btn-text); }
+.skip { background: var(--accent); color: var(--btn-text); }
+:focus-visible { outline-color: var(--signal); }
+
+/* Kopf: halbtransparent dunkel */
+.top { background: rgba(7, 11, 20, .84); }
+
+/* Knoepfe: heller Akzent mit dunkler Schrift */
+.btn { background: var(--accent); border-color: var(--accent); color: var(--btn-text); }
+.btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--btn-text); }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--rule-strong); }
+.btn-ghost:hover { background: rgba(95, 180, 255, .08); color: var(--ink); border-color: var(--accent); }
+.zone-ink .btn.book, .zone-dark .btn.book { background: var(--signal); border-color: var(--signal); color: var(--btn-text); }
+.zone-ink .btn.book:hover { background: #d6efff; border-color: #d6efff; color: var(--btn-text); }
+.zone-ink .btn-ghost { color: var(--on-dark); border-color: var(--rule-strong); background: transparent; }
+.zone-ink .btn-ghost:hover { border-color: var(--on-dark); color: var(--on-dark); background: rgba(168, 220, 255, .08); }
+
+/* Zonen */
+.zone-dark, .zone-ink { --rule-strong: rgba(230, 237, 247, .4); }
+.zone-dark { background: linear-gradient(180deg, #0f2244, #0c1c3a); }
+.col::before { background: var(--accent); }
+
+/* Hero: gruener Punkt wird blau */
+.badge::before { background: var(--accent); box-shadow: 0 0 0 0 rgba(95, 180, 255, .4); }
+.photo .frame { background: var(--bg-soft); outline: 1px solid var(--rule); }
+.photo img { filter: brightness(.94) contrast(1.02); }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(95, 180, 255, .4); } 70%, 100% { box-shadow: 0 0 0 9px rgba(95, 180, 255, 0); } }
+}
+
+/* Fuss */
+footer { border-top-color: var(--rule); }
+footer.zone-ink { border-top: 1px solid var(--rule-dark); }
+
+@media print {
+  body { background: #fff; color: #000; }
+}

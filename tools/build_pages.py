@@ -1,6 +1,9 @@
 """Baut die drei Sprachseiten aus einer Vorlage: / (EN), /fr/, /de/, dazu die Weiterleitung /en/ -> /. Layout seit 12.12.2026: Swiss editorial grid.
 
 Aufruf im Repo-Ordner:  python tools/build_pages.py
+Seit 12.12.2026 (Abend) ist Nachtblau die Hauptseite (assets/style.css + assets/theme-night.css, auch auf
+Impressum/Datenschutz/Workspace). Die gruene Fassung bleibt als Alternative unter /green/ (noindex).
+Vorerst kein Logo und kein Tab-Symbol (Ephraim 12.12.2026), daher <link rel="icon" href="data:,">.
 Texte stehen unten in TEXT. Buchungslink: BOOKING_URL setzen, dann neu bauen.
 Kein Skript auf der Seite, keine Dritt-Ressourcen (CSP default-src 'none').
 """
@@ -19,6 +22,8 @@ UPDATED = "12.12.2026"
 # Cache-Busting: GitHub Pages laesst Browser style.css 10 Min. cachen. Ohne Versionsnummer zeigte ein Handy
 # am 12.12.2026 das neue HTML mit der alten CSS (kaputtes Layout). Die Nummer folgt dem Dateiinhalt.
 CSS_VER = hashlib.sha1((ROOT / "assets" / "style.css").read_bytes()).hexdigest()[:8]
+NIGHT_CSS = ROOT / "assets" / "theme-night.css"
+NIGHT_VER = hashlib.sha1(NIGHT_CSS.read_bytes()).hexdigest()[:8] if NIGHT_CSS.exists() else "0"
 STATIC_PAGES = ["impressum.html", "privacy.html", "workspace.html"]  # handgeschrieben, nur der CSS-Link wird angepasst
 
 # Google-Kalender-Terminplan. Solange leer, oeffnet der Knopf eine Mail mit Betreff "Termin".
@@ -28,7 +33,7 @@ PATHS = {"en": "", "fr": "fr/", "de": "de/"}
 ORDER = ["en", "fr", "de"]
 NAMES = {"en": "English", "fr": "Français", "de": "Deutsch"}
 
-# Icon: Lorbeer-Emblem (Pfeil mit Leiterbahnen), erzeugt mit tools/linkedin_thumbnail.py favicon 1 (12.12.2026).
+NO_ICON = '<link rel="icon" href="data:,">'  # leeres Tab-Symbol, verhindert auch die Anfrage nach /favicon.ico
 CSP = ("default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'")
 
 # Aufbau seit 2.12.2026 (Coaching Laurent 30.11.): oben Herausforderung, Loesung, Nutzen aus Kundensicht.
@@ -53,20 +58,21 @@ TEXT = {
         "ch_p": ["AI is changing how companies work. Most leaders know that. The real question is a different one: where does it pay off in your company, where do you start, and what rules apply to your data?",
                  "In Switzerland, lack of know-how is the number one obstacle SMEs name (ZKB 2026). The software is not what is missing."],
         "so_label": "The solution", "so_h2": "Understand. Change what pays off. Keep it running.",
-        "so_p": "I start by understanding how your business runs. Where does time get lost, and where is there profit potential to unlock? Then I change what needs changing and make sure it keeps working. AI is my main tool, not the goal.",
+        "so_p": "I start by understanding how your business runs. Where does time get lost, and where is there profit potential to unlock? Sometimes it sits in a process, sometimes in pricing and margins or in data you already have but barely use. Then I change what needs changing and make sure it keeps working. Data and AI are my main tools, not the goal.",
         "offers": [
-            ("Diagnostic", "In one to two weeks, three concrete opportunities in your company with an estimated value, and a clear recommendation. The starting point for every project."),
-            ("Implementation", "The solution that fits what we found: automating recurring processes, an AI assistant that knows your company, or better use of the data you already have. Built on your existing systems."),
+            ("Diagnostic", "In one to two weeks, three concrete opportunities in your company, on the cost side and on the revenue side, each with an estimated value, and a clear recommendation. The starting point for every project."),
+            ("Implementation", "The solution that fits what we found: automating recurring processes, an AI assistant that knows your company, or other data solutions for margin and profit growth. Built on your existing systems."),
             ("Ongoing support, when needed", "Once it runs, I stay available: updates, new tasks, questions from your team. As much as you need, when you need it."),
         ],
         "so_note": "You decide after each step, and the price of each step is agreed in advance. Your existing systems stay in place. Nothing reaches your customers without a person on your team checking it first.",
         "va_label": "What you gain", "va_h2": "What changes for you.",
         "values": [
+            ("More profit, not only lower costs", "You see where margin is made and where it leaks, and how to grow it."),
             ("Time for expert work", "Less time on the repetitive work around the work. More time for what needs your team's expertise."),
+            ("Measured results", "We agree at the start what counts, time saved or margin for example, and measure it before and after."),
             ("Everything stays with you", "Your tools and your accounts. No new software to run, no data on my side."),
-            ("Measured results", "Time per task before and after, and how much the team actually uses it."),
         ],
-        "va_note": "No promised figures. What is realistic for your company comes out of the diagnostic.",
+        "va_note": "",
         "ab_label": "About", "ab_h2": "Ephraim Stiefel, Geneva",
         "ab_p": "I started in audit at PwC. Today I drive digital and AI projects at dsm-firmenich, an international group, Master's in Business Analytics and machine learning research at the University of Geneva on the side. My own work runs every day on an AI system I built myself. That is the approach I bring to companies: digital strategy, process optimization and AI, measured by results.",
         "cv": [("Focus", "Digital strategy, process optimization, AI"),
@@ -98,20 +104,21 @@ TEXT = {
         "ch_p": ["L'IA change la façon dont les entreprises travaillent. La plupart des dirigeants le savent. La vraie question est ailleurs : où est-ce que ça rapporte chez vous, par où commencer, et avec quelles règles pour vos données ?",
                  "En Suisse, le manque de savoir-faire est l'obstacle numéro un cité par les PME (ZKB 2026). Ce n'est pas le logiciel qui manque."],
         "so_label": "La solution", "so_h2": "Comprendre. Changer ce qui rapporte. Faire durer.",
-        "so_p": "Je commence par comprendre comment votre entreprise fonctionne. Où se perd le temps, et où se trouve un potentiel de profit à exploiter ? Ensuite je change ce qui doit changer et je m'assure que ça tient dans la durée. L'IA est mon outil principal, pas une fin en soi.",
+        "so_p": "Je commence par comprendre comment votre entreprise fonctionne. Où se perd le temps, et où se trouve un potentiel de profit à exploiter ? Parfois il est dans un processus, parfois dans les prix et les marges, ou dans des données que vous avez déjà sans vraiment les utiliser. Ensuite je change ce qui doit changer et je m'assure que ça tient dans la durée. Les données et l'IA sont mes outils principaux, pas une fin en soi.",
         "offers": [
-            ("Diagnostic", "En une à deux semaines, trois opportunités concrètes chez vous, chiffrées, et une recommandation claire. Point de départ de tout projet."),
-            ("Mise en œuvre", "La solution qui correspond à ce que nous avons trouvé : automatiser des processus récurrents, une IA qui connaît votre entreprise, ou mieux exploiter les données que vous avez déjà. Construite sur vos systèmes existants."),
+            ("Diagnostic", "En une à deux semaines, trois opportunités concrètes chez vous, côté coûts comme côté revenus, chacune chiffrée, et une recommandation claire. Point de départ de tout projet."),
+            ("Mise en œuvre", "La solution qui correspond à ce que nous avons trouvé : automatiser des processus récurrents, une IA qui connaît votre entreprise, ou d'autres solutions basées sur les données pour faire progresser la marge et le profit. Construite sur vos systèmes existants."),
             ("Suivi, selon vos besoins", "Une fois que tout tourne, je reste disponible : mises à jour, nouvelles tâches, questions de votre équipe. Autant que nécessaire, quand vous en avez besoin."),
         ],
         "so_note": "Vous décidez après chaque étape, et le prix de chaque étape est convenu à l'avance. Vos systèmes existants restent en place. Rien ne part chez vos clients sans qu'une personne de votre équipe l'ait vérifié.",
         "va_label": "Ce que vous y gagnez", "va_h2": "Ce qui change pour vous.",
         "values": [
+            ("Plus de profit, pas seulement moins de coûts", "Vous voyez où la marge se crée et où elle se perd, et comment l'augmenter."),
             ("Du temps pour le métier", "Moins de temps pour le répétitif autour du travail. Plus pour ce qui demande le savoir-faire de votre équipe."),
+            ("Des résultats mesurés", "On fixe au départ ce qui compte, par exemple le temps gagné ou la marge, et on le mesure avant et après."),
             ("Tout reste chez vous", "Vos outils et vos comptes. Pas de nouveau logiciel à gérer, pas de données chez moi."),
-            ("Des résultats mesurés", "Temps par tâche avant et après, et utilisation réelle par l'équipe."),
         ],
-        "va_note": "Aucun chiffre promis. Ce qui est réaliste pour votre entreprise ressort du diagnostic.",
+        "va_note": "",
         "ab_label": "À propos", "ab_h2": "Ephraim Stiefel, Genève",
         "ab_p": "J'ai commencé dans l'audit chez PwC. Aujourd'hui, je mène des projets digitaux et d'IA chez dsm-firmenich, un groupe international, avec en parallèle un master en Business Analytics et de la recherche en machine learning à l'Université de Genève. Mon propre travail tourne chaque jour sur un système d'IA que j'ai construit moi-même. C'est cette approche que j'apporte aux entreprises : stratégie digitale, optimisation des processus et IA, mesurées par les résultats.",
         "cv": [("Focus", "Stratégie digitale, optimisation des processus, IA"),
@@ -143,20 +150,21 @@ TEXT = {
         "ch_p": ["KI verändert, wie Firmen arbeiten. Das wissen die meisten Führungskräfte. Die eigentliche Frage ist eine andere: Wo bringt es in Ihrer Firma etwas, wo fangen Sie an, und welche Regeln gelten für Ihre Daten?",
                  "In der Schweiz nennen KMU fehlendes Know-how als Hindernis Nummer eins (ZKB 2026). Es fehlt nicht an der Software."],
         "so_label": "Die Lösung", "so_h2": "Verstehen. Ändern, was sich lohnt. Am Laufen halten.",
-        "so_p": "Zuerst verstehe ich, wie Ihre Firma läuft. Wo geht Zeit verloren, und wo liegt Gewinnpotenzial, das sich heben lässt? Dann ändere ich, was sich ändern muss, und sorge dafür, dass es läuft. KI ist mein Hauptwerkzeug, nicht das Ziel.",
+        "so_p": "Zuerst verstehe ich, wie Ihre Firma läuft. Wo geht Zeit verloren, und wo liegt Gewinnpotenzial, das sich heben lässt? Manchmal steckt es in einem Ablauf, manchmal in Preisen und Margen oder in Daten, die schon da sind, aber kaum genutzt werden. Dann ändere ich, was sich ändern muss, und sorge dafür, dass es läuft. Daten und KI sind meine Hauptwerkzeuge, nicht das Ziel.",
         "offers": [
-            ("KI-Check", "In ein bis zwei Wochen drei konkrete Chancen in Ihrer Firma mit geschätztem Wert, und eine klare Empfehlung. Der Einstieg in jedes Projekt."),
-            ("Umsetzung", "Die Lösung, die zum Ergebnis passt: wiederkehrende Abläufe automatisieren, eine KI, die Ihre Firma kennt, oder die Daten besser nutzen, die Sie schon haben. Aufgebaut auf Ihren bestehenden Systemen."),
+            ("KI-Check", "In ein bis zwei Wochen drei konkrete Chancen in Ihrer Firma, auf der Kosten- wie auf der Umsatzseite, jeweils mit geschätztem Wert, und eine klare Empfehlung. Der Einstieg in jedes Projekt."),
+            ("Umsetzung", "Die Lösung, die zum Ergebnis passt: wiederkehrende Abläufe automatisieren, eine KI, die Ihre Firma kennt, oder andere Datenlösungen für mehr Marge und Gewinn. Aufgebaut auf Ihren bestehenden Systemen."),
             ("Betreuung nach Bedarf", "Wenn alles läuft, bleibe ich ansprechbar: Updates, neue Aufgaben, Fragen Ihres Teams. So viel, wie Sie brauchen, wenn Sie es brauchen."),
         ],
         "so_note": "Sie entscheiden nach jedem Schritt, und der Preis jedes Schritts wird vorher vereinbart. Ihre bestehenden Systeme bleiben. Nichts geht an Ihre Kunden, ohne dass jemand aus Ihrem Team es vorher geprüft hat.",
         "va_label": "Ihr Nutzen", "va_h2": "Was sich für Sie ändert.",
         "values": [
+            ("Mehr Gewinn, nicht nur weniger Kosten", "Sie sehen, wo Marge entsteht und wo sie verloren geht, und wie Sie sie steigern."),
             ("Zeit für Facharbeit", "Weniger Zeit für die wiederkehrende Arbeit rund um die Arbeit. Mehr Zeit für das, was das Fachwissen Ihres Teams braucht."),
+            ("Gemessene Ergebnisse", "Wir legen zu Beginn fest, was zählt, etwa gesparte Zeit oder Marge, und messen es vorher und nachher."),
             ("Alles bleibt bei Ihnen", "Ihre Werkzeuge und Ihre Konten. Keine neue Software zu betreiben, keine Daten bei mir."),
-            ("Gemessene Ergebnisse", "Zeit pro Aufgabe vorher und nachher, und wie viel das Team es wirklich nutzt."),
         ],
-        "va_note": "Keine versprochenen Zahlen. Was für Ihre Firma realistisch ist, zeigt der KI-Check.",
+        "va_note": "",
         "ab_label": "Über mich", "ab_h2": "Ephraim Stiefel, Genf",
         "ab_p": "Ich habe in der Wirtschaftsprüfung bei PwC angefangen. Heute treibe ich bei dsm-firmenich, einem internationalen Konzern, Digital- und KI-Projekte voran, daneben Master in Business Analytics und Forschung im Bereich Machine Learning an der Universität Genf. Meine eigene Arbeit läuft jeden Tag über ein KI-System, das ich selbst gebaut habe. Diesen Ansatz bringe ich in Firmen: Digitalstrategie, Prozessoptimierung und KI, gemessen an Ergebnissen.",
         "cv": [("Fokus", "Digitalstrategie, Prozessoptimierung, KI"),
@@ -198,9 +206,9 @@ STAT = {"en": "No. 1", "fr": "N° 1", "de": "Nr. 1"}
 COORD = "GVA 46.2044° N / 6.1432° E"
 
 
-def page(lang):
+def page(lang, green=False):
     t = TEXT[lang]
-    up = "../" if PATHS[lang] else ""
+    up = ("../" if PATHS[lang] else "") + ("../" if green else "")
     mail = e(mailto(t["mail_subject"], t["mail_body"]))
     book = e(BOOKING_URL or mailto(t["book_subject"]))
     book_attr = ' rel="noopener"' if BOOKING_URL else ""
@@ -208,6 +216,12 @@ def page(lang):
 
     alts = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{PATHS[l]}">' for l in ORDER)
     alts += f'\n<link rel="alternate" hreflang="x-default" href="{SITE}">'
+    theme_color = "#070b14"
+    extra_head = f'\n<link rel="stylesheet" href="{up}assets/theme-night.css?v={NIGHT_VER}">'
+    if green:  # alte gruene Fassung als Alternative: nicht indexieren, Canonical bleibt die Hauptseite
+        alts = '<meta name="robots" content="noindex">'
+        theme_color = "#143d32"
+        extra_head = ""
     langs = []
     for l in ORDER:
         if l == lang:
@@ -245,23 +259,21 @@ def page(lang):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#143d32">
+<meta name="theme-color" content="{theme_color}">
 <title>{e(t["title"])}</title>
 <meta name="description" content="{e(t["desc"])}">
 <link rel="canonical" href="{SITE}{PATHS[lang]}">
 {alts}
-<link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="{up}assets/favicon-48.png" sizes="48x48" type="image/png">
-<link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
+{NO_ICON}
 <link rel="preload" href="{up}assets/fonts/publicsans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{up}assets/style.css?v={CSS_VER}">
+<link rel="stylesheet" href="{up}assets/style.css?v={CSS_VER}">{extra_head}
 </head>
 <body class="home">
 <a class="skip" href="#main">{e(t["skip"])}</a>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="{up}assets/favicon.svg" width="26" height="26" alt="">Ephraim Stiefel</a>
+    <a class="brand" href="./">Ephraim Stiefel</a>
     <nav class="menu" aria-label="{e(t["nav_label"])}">{menu}</nav>
     <nav class="lang" aria-label="{e(t["lang_label"])}">{"".join(langs)}</nav>
     <a class="btn btn-sm book" href="{book}"{book_attr}>{e(t["book_short"])}</a>
@@ -330,8 +342,8 @@ def page(lang):
     <h2 class="rv">{e(t["va_h2"])}</h2>
     <ul class="cols">
 {values}
-    </ul>
-    <p class="note rv">{e(t["va_note"])}</p>
+    </ul>{f'''
+    <p class="note rv">{e(t["va_note"])}</p>''' if t["va_note"] else ""}
   </div>
 </section>
 
@@ -412,6 +424,11 @@ def visible_words(doc):
 
 if __name__ == "__main__":
     for lang in ORDER:
+        out = ROOT / "green" / PATHS[lang] / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(page(lang, green=True), encoding="utf-8", newline="\n")
+        print(f"green {lang}: {out.relative_to(ROOT)}")
+    for lang in ORDER:
         out = ROOT / PATHS[lang] / "index.html"
         out.parent.mkdir(exist_ok=True)
         doc = page(lang)
@@ -423,7 +440,11 @@ if __name__ == "__main__":
     for name in STATIC_PAGES:
         p = ROOT / name
         txt = p.read_text(encoding="utf-8")
-        new = re.sub(r'href="assets/style\.css(\?v=[0-9a-f]+)?"', f'href="assets/style.css?v={CSS_VER}"', txt)
+        new = re.sub(r'<link rel="(icon|apple-touch-icon)"[^>]*>\n', "", txt)
+        new = re.sub(r'<link rel="stylesheet" href="assets/theme-night\.css[^"]*">\n', "", new)
+        new = re.sub(r'<link rel="stylesheet" href="assets/style\.css(\?v=[0-9a-f]+)?">\n',
+                     f'{NO_ICON}\n<link rel="stylesheet" href="assets/style.css?v={CSS_VER}">\n'
+                     f'<link rel="stylesheet" href="assets/theme-night.css?v={NIGHT_VER}">\n', new)
         if new != txt:
             p.write_text(new, encoding="utf-8", newline="\n")
-        print(f"{name}: CSS-Link ?v={CSS_VER}")
+        print(f"{name}: kein Tab-Symbol, CSS ?v={CSS_VER}, Nachtblau ?v={NIGHT_VER}")
