@@ -5,7 +5,7 @@ own drawing). The centre motif replaces the Aesculapian staff with a business sy
 Rendered with headless Chrome, no extra installs.
 
     python tools/linkedin_thumbnail.py drafts OUT_DIR    # three emblem variants side by side
-    python tools/linkedin_thumbnail.py final V           # assets/linkedin-featured.png with variant V (1-3)
+    python tools/linkedin_thumbnail.py final             # assets/linkedin-featured.png, text only in Public Sans
     python tools/linkedin_thumbnail.py favicon V         # assets/favicon.svg, favicon-48.png, apple-touch-icon.png
 """
 import math
@@ -106,14 +106,18 @@ def drafts(out_dir):
     render(BASE + "".join(body) + "</body></html>", str(pathlib.Path(out_dir) / "emblem-varianten.png"), 1300, 560)
 
 
-def final(v):
-    html = (BASE + "<div style='position:absolute;inset:0;display:flex;align-items:center;padding:0 0 0 110px;gap:64px'>"
-            f"<svg width='400' height='400' style='flex:none'>{emblem(v, 400)}</svg>"
-            "<div><div style='font-size:76px;font-weight:700;letter-spacing:-.02em;line-height:1.05'>Ephraim Stiefel</div>"
-            f"<div style='width:84px;height:4px;background:{MINT};margin:30px 0 26px'></div>"
-            "<div style='font-size:40px;font-weight:400;opacity:.92'>Transformation partner</div>"
-            "<div style='font-size:26px;font-weight:400;opacity:.7;margin-top:12px'>Digital strategy and AI</div>"
-            "</div></div></body></html>")
+def final():
+    """Text only in Public Sans (the website font), no emblem (Ephraim 2026-12-12)."""
+    font = (ROOT / "assets" / "fonts" / "publicsans-latin.woff2").as_uri()
+    html = ("<html><head><style>@font-face{font-family:'Public Sans';font-weight:100 900;"
+            f"src:url('{font}') format('woff2')}}</style></head>"
+            f"<body style=\"margin:0;background:{GREEN};font-family:'Public Sans',sans-serif;color:{WHITE}\">"
+            "<div style='position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 120px'>"
+            "<div style='font-size:96px;font-weight:700;letter-spacing:-.025em;line-height:1.05'>Ephraim Stiefel</div>"
+            f"<div style='width:96px;height:5px;background:{MINT};margin:38px 0 34px'></div>"
+            "<div style='font-size:50px;font-weight:500;letter-spacing:-.01em'>Transformation partner</div>"
+            "<div style='font-size:32px;font-weight:400;opacity:.75;margin-top:14px'>Digital strategy and AI</div>"
+            "</div></body></html>")
     render(html, str(ROOT / "assets" / "linkedin-featured.png"), 1200, 627)
 
 
@@ -139,4 +143,4 @@ if __name__ == "__main__":
     elif sys.argv[1] == "favicon":
         favicon(int(sys.argv[2]))
     else:
-        final(int(sys.argv[2]))
+        final()

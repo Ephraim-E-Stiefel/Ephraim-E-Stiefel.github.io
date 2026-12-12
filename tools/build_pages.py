@@ -23,7 +23,7 @@ ORDER = ["en", "fr", "de"]
 NAMES = {"en": "English", "fr": "Français", "de": "Deutsch"}
 
 # Icon: Lorbeer-Emblem (Pfeil mit Leiterbahnen), erzeugt mit tools/linkedin_thumbnail.py favicon 1 (12.12.2026).
-CSP = ("default-src 'none'; img-src 'self' data:; style-src 'self'; base-uri 'none'; form-action 'none'")
+CSP = ("default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'")
 
 # Aufbau seit 2.12.2026 (Coaching Laurent 30.11.): oben Herausforderung, Loesung, Nutzen aus Kundensicht.
 # Texte aus den One-Pagern (AIS-OS projects/geschaeftsstrategie/one-pager/). Keine Preise, keine versprochenen Zahlen.
