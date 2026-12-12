@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Transition Lab (intern)</title>
+<!--
+  Laborseite, nicht live: Ordner _lab/ wird von GitHub Pages (Jekyll) nicht veroeffentlicht.
+  Uebergaenge zum Anschauen und Vergleichen, alle in der Nachtblau-Marke (assets/theme-night.css).
+  T01-T08 einzelne Effekte, K-A bis K-C Kombinationen. Kein Glow, keine Neon-Effekte.
+  Lokal ansehen: python -m http.server 8765 im Repo-Ordner, dann http://localhost:8765/_lab/transitions.html
+-->
+<style>
+@font-face { font-family: "Public Sans"; font-weight: 100 900; src: url(../assets/fonts/publicsans-latin.woff2) format("woff2"); }
+:root {
+  --bg: #070b14; --bg-soft: #0b1220; --zone: #0f2244; --zone-2: #0c1c3a; --ink-zone: #03060c;
+  --ink: #e6edf7; --ink-soft: #9db0c9; --accent: #5fb4ff; --accent-hover: #9bd1ff; --signal: #a8dcff;
+  --rule: rgba(120, 170, 235, .16); --rule-strong: rgba(150, 195, 245, .42); --grid: rgba(110, 165, 235, .07);
+  --mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --ease: cubic-bezier(.2, .7, .1, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: "Public Sans", "Segoe UI", Arial, sans-serif; line-height: 1.5; }
+body::before { content: ""; position: fixed; inset: 0 max(4vw, calc((100vw - 1200px) / 2)); pointer-events: none; z-index: 0;
+  border-right: 1px solid var(--grid); background: repeating-linear-gradient(to right, var(--grid) 0 1px, transparent 1px calc(100% / 12)); }
+.wrap { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 0 4vw; }
+.mono { font-family: var(--mono); font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+.acc { color: var(--accent); }
+h1, h2 { font-weight: 750; letter-spacing: -.025em; line-height: 1.05; }
+h1 { font-size: clamp(2.6rem, 7vw, 6rem); }
+h2 { font-size: clamp(2rem, 4.6vw, 3.8rem); }
+.thin { font-weight: 300; color: var(--accent-hover); font-size: clamp(1.2rem, 2.2vw, 1.7rem); line-height: 1.3; max-width: 40ch; }
+
+/* top bar */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; gap: 4px; flex-wrap: wrap; align-items: center;
+      padding: 10px 4vw; background: rgba(7, 11, 20, .84); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+nav b { font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; margin-right: 12px; color: var(--ink); font-weight: 500; }
+nav a { font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; color: var(--ink-soft); text-decoration: none; padding: 4px 7px; border: 1px solid transparent; border-radius: 2px; }
+nav a:hover { color: var(--ink); border-color: var(--rule-strong); }
+nav a.k { color: var(--accent); }
+
+/* demo frame */
+.demo { position: relative; border-top: 1px solid var(--rule); }
+.demo > .wrap { min-height: 100vh; padding-top: 110px; padding-bottom: 80px; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+.meta { display: flex; justify-content: space-between; gap: 20px; align-items: baseline; flex-wrap: wrap; }
+.meta .note { font-family: var(--mono); font-size: .7rem; letter-spacing: .06em; color: var(--ink-soft); max-width: 56ch; text-transform: none; }
+.replay { font-family: var(--mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); background: transparent;
+          border: 1px solid var(--rule-strong); border-radius: 3px; padding: 7px 12px; cursor: pointer; }
+.replay:hover { border-color: var(--accent); background: rgba(95, 180, 255, .08); }
+.tall { height: 260vh; position: relative; }
+.stick { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.stick > .wrap { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 24px; padding-top: 60px; }
+.label-top { position: absolute; top: 70px; left: 0; right: 0; z-index: 3; }
+
+/* T01 mask reveal (KIKK) */
+.mask .ln { display: block; overflow: hidden; padding-bottom: .06em; }
+.mask .ln > span { display: block; transform: translateY(110%); transition: transform 1s var(--ease) calc(var(--i, 0) * 110ms); }
+.in .mask .ln > span, .mask.in .ln > span { transform: none; }
+
+/* T02 hairline draw */
+.draw .r { height: 1px; background: var(--rule-strong); transform: scaleX(0); transform-origin: left; transition: transform 1.3s var(--ease) calc(var(--i, 0) * 160ms); }
+.draw .row { display: grid; grid-template-columns: 80px 1fr 1fr; gap: 20px; padding: 18px 0; }
+.draw .row > * { opacity: 0; transform: translateY(8px); transition: opacity .7s ease calc(.5s + var(--i, 0) * 160ms), transform .7s var(--ease) calc(.5s + var(--i, 0) * 160ms); }
+.draw.in .r { transform: none; }
+.draw.in .row > * { opacity: 1; transform: none; }
+.draw .row h3 { font-size: 1.25rem; font-weight: 650; }
+.draw .row p { color: var(--ink-soft); }
+
+/* T03 clip wipe: before / after */
+.wipe .layer { position: absolute; inset: 0; z-index: 0; }
+.wipe .after { background: linear-gradient(180deg, var(--zone), var(--zone-2)); clip-path: inset(calc((1 - var(--p, 0)) * 100%) 0 0 0); }
+.wipe .after .wrap, .wipe .before .wrap { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+.wipe .before .wrap { opacity: calc(1 - var(--p, 0) * 1.5); }
+.wipe .edge { position: absolute; left: 0; right: 0; height: 1px; background: var(--accent); top: calc((1 - var(--p, 0)) * 100%); z-index: 2; opacity: calc(1 - var(--p, 0)); }
+
+/* T04 stacking panels (Monument, Orveka) */
+.panel { position: sticky; top: 0; height: 100vh; overflow: hidden; transform-origin: 50% 0;
+         transform: scale(calc(1 - var(--c, 0) * .06)); filter: brightness(calc(1 - var(--c, 0) * .55)); border-top: 1px solid var(--rule); }
+.panel .wrap { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+.p1 { background: var(--bg-soft); } .p2 { background: linear-gradient(180deg, var(--zone), var(--zone-2)); } .p3 { background: var(--ink-zone); }
+.panel .big { font-family: var(--mono); font-size: clamp(4rem, 14vw, 11rem); color: var(--accent); line-height: 1; letter-spacing: -.04em; opacity: .9; }
+
+/* T05 scramble + counters (Continuance) */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule); }
+.stats > div { padding: 22px 18px 0 0; border-right: 1px solid var(--rule); }
+.stats > div:last-child { border-right: 0; }
+.stats .n { font-family: var(--mono); font-size: clamp(1.8rem, 3.6vw, 3rem); color: var(--ink); letter-spacing: -.02em; }
+.scr { font-family: var(--mono); font-size: clamp(1rem, 2vw, 1.5rem); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); min-height: 1.5em; }
+
+/* T06 horizontal track */
+.track { display: flex; gap: 24px; will-change: transform; }
+.card { flex: 0 0 min(420px, 78vw); height: 52vh; border: 1px solid var(--rule-strong); border-radius: 3px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; background: rgba(11, 18, 32, .7); }
+.card h3 { font-size: 1.6rem; font-weight: 700; }
+.card p { color: var(--ink-soft); }
+.bar { height: 1px; background: var(--rule); position: relative; margin-top: 18px; }
+.bar i { position: absolute; left: 0; top: -1px; height: 3px; background: var(--accent); width: calc(var(--p, 0) * 100%); }
+
+/* T07 blur words */
+.words .w { display: inline-block; opacity: 0; filter: blur(10px); transform: translateY(.35em); transition: opacity .8s ease, filter .8s ease, transform .8s var(--ease); transition-delay: calc(var(--i) * 45ms); }
+.words.in .w { opacity: 1; filter: none; transform: none; }
+
+/* T08 colour shift */
+.shift .stick { background: color-mix(in srgb, var(--zone) calc(var(--p, 0) * 100%), var(--bg)); }
+.shift .fig { font-family: var(--mono); font-size: clamp(5rem, 18vw, 14rem); line-height: .9; color: transparent; -webkit-text-stroke: 1px var(--rule-strong); }
+.shift h2 { transform: translateX(calc((1 - var(--p, 0)) * -6vw)); opacity: calc(.25 + var(--p, 0) * .75); }
+
+/* combos */
+.combo-head { border-top: 1px solid var(--accent); }
+.combo-head .wrap { padding: 120px 4vw 40px; display: flex; flex-direction: column; gap: 14px; min-height: auto; }
+.cta { display: inline-flex; align-self: flex-start; font-weight: 650; padding: 15px 22px; border-radius: 3px; background: var(--accent); color: #04101f; text-decoration: none; }
+.fade-up { opacity: 0; transform: translateY(14px); transition: opacity .8s ease .6s, transform .8s var(--ease) .6s; }
+.in .fade-up, .fade-up.in { opacity: 1; transform: none; }
+
+@media (max-width: 720px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .draw .row { grid-template-columns: 44px 1fr; } .draw .row p:last-child { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <b>TRANSITION LAB</b>
+  <a href="#t01">T01</a><a href="#t02">T02</a><a href="#t03">T03</a><a href="#t04">T04</a>
+  <a href="#t05">T05</a><a href="#t06">T06</a><a href="#t07">T07</a><a href="#t08">T08</a>
+  <a class="k" href="#ka">K-A</a><a class="k" href="#kb">K-B</a><a class="k" href="#kc">K-C</a>
+</nav>
+
+<!-- intro -->
+<section class="demo" data-fx>
+  <div class="wrap">
+    <p class="mono acc">Intern / nicht live / GVA 46.2044&deg; N / 6.1432&deg; E</p>
+    <h1 class="mask"><span class="ln"><span style="--i:0">Acht Übergänge.</span></span><span class="ln"><span style="--i:1">Drei Kombinationen.</span></span></h1>
+    <p class="thin fade-up">Langsam scrollen. Jede Variante hat oben rechts "Replay". Bei T03, T04, T06 und T08 hängt die Bewegung am Scrollen.</p>
+  </div>
+</section>
+
+<!-- T01 -->
+<section class="demo" id="t01" data-fx>
+  <div class="wrap">
+    <div class="meta"><span class="mono acc">T01 / Masken-Reveal</span><span class="note">Quelle KIKK. Zeilen steigen aus einer unsichtbaren Kante. Ruhig, editorial. Passt zu: Hero-Titel. Läuft heute schon auf der Seite.</span><button class="replay">Replay</button></div>
+    <h2 class="mask"><span class="ln"><span style="--i:0">Weniger kopieren.</span></span><span class="ln"><span style="--i:1">Mehr Zeit für die Arbeit,</span></span><span class="ln"><span style="--i:2" class="acc">die Sie braucht.</span></span></h2>
+  </div>
+</section>
+
+<!-- T02 -->
+<section class="demo" id="t02">
+  <div class="wrap">
+    <div class="meta"><span class="mono acc">T02 / Haarlinien zeichnen</span><span class="note">Quelle KIKK, Swiss Grid. Linien wachsen von links, danach erscheint der Text. Passt zu: Angebots-Liste, Ablauf.</span><button class="replay">Replay</button></div>
+    <div class="draw" data-fx>
+      <div class="r" style="--i:0"></div>
+      <div class="row" ><span class="mono acc" style="--i:0">01</span><h3 style="--i:0">Diagnostic</h3><p style="--i:0">Ein bis zwei Wochen. Drei konkrete Chancen mit Wert.</p></div>
+      <div class="r" style="--i:1"></div>
+      <div class="row"><span class="mono acc" style="--i:1">02</span><h3 style="--i:1">Umsetzung</h3><p style="--i:1">Automatisierung, Firmen-KI oder Datenlösung.</p></div>
+      <div class="r" style="--i:2"></div>
+      <div class="row"><span class="mono acc" style="--i:2">03</span><h3 style="--i:2">Begleitung</h3><p style="--i:2">Nur wenn nötig. Updates, neue Aufgaben, Fragen.</p></div>
+      <div class="r" style="--i:3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- T03 -->
+<section class="tall wipe" id="t03" data-scroll="track">
+  <div class="stick">
+    <div class="layer before"><div class="wrap">
+      <span class="mono">T03 / Vorher</span>
+      <h2>Heute: Kopien überall.<br>Welche Zahl stimmt?</h2>
+      <p class="thin" style="color:var(--ink-soft)">Weiterscrollen: die blaue Zone schiebt sich von unten darüber.</p>
+    </div></div>
+    <div class="layer after"><div class="wrap">
+      <span class="mono acc">T03 / Nachher / Clip-Wipe</span>
+      <h2>Die Daten bleiben,<br>wo sie sind.</h2>
+      <p class="thin">Eine Quelle, eine Antwort. Quelle Monument: Farbflächen lösen sich ab. Passt zu: Problem / Lösung.</p>
+    </div></div>
+    <div class="edge"></div>
+  </div>
+</section>
+
+<!-- T04 -->
+<section id="t04">
+  <div class="panel p1" data-stack><div class="wrap">
+    <span class="mono acc">T04 / Gestapelte Flächen / 1 von 3</span>
+    <div class="big">01</div><h2>Herausforderung</h2>
+    <p class="thin">Quelle Monument, Orveka. Jede Fläche bleibt stehen, die nächste schiebt sich darüber, die alte wird kleiner und dunkler.</p>
+  </div></div>
+  <div class="panel p2" data-stack><div class="wrap">
+    <span class="mono acc">T04 / 2 von 3</span><div class="big">02</div><h2>Lösung</h2>
+    <p class="thin">Passt zu: den drei Säulen Herausforderung, Lösung, Nutzen.</p>
+  </div></div>
+  <div class="panel p3" data-stack><div class="wrap">
+    <span class="mono acc">T04 / 3 von 3</span><div class="big">03</div><h2>Nutzen</h2>
+    <p class="thin">Am stärksten auf dem Handy, weil jede Fläche den ganzen Schirm füllt.</p>
+  </div></div>
+</section>
+
+<!-- T05 -->
+<section class="demo" id="t05" data-fx>
+  <div class="wrap">
+    <div class="meta"><span class="mono acc">T05 / Entschlüsseln und Zählen</span><span class="note">Quelle Continuance. Mono-Labels setzen sich aus Zufallszeichen zusammen, Zahlen zählen hoch. Technisch, präzise. Passt zu: Kennzahlen, Koordinaten.</span><button class="replay">Replay</button></div>
+    <div class="scr" data-scramble="Digital strategy / process / data / AI"></div>
+    <div class="scr" data-scramble="GVA 46.2044&deg; N / 6.1432&deg; E" style="color:var(--ink-soft);font-size:1rem"></div>
+    <div class="stats">
+      <div><div class="n" data-count="3">0</div><p class="mono">Chancen im Diagnostic</p></div>
+      <div><div class="n" data-count="2">0</div><p class="mono">Wochen Diagnostic</p></div>
+      <div><div class="n" data-count="8">0</div><p class="mono">Wochen Firmen-KI</p></div>
+      <div><div class="n" data-count="0" data-from="27">27</div><p class="mono">Kopien am Ende</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- T06 -->
+<section class="tall" id="t06" data-scroll="track" style="height:320vh">
+  <div class="stick"><div class="wrap">
+    <div class="meta"><span class="mono acc">T06 / Horizontale Spur</span><span class="note">Senkrecht scrollen, die Karten laufen seitwärts. Fortschrittsbalken unten. Passt zu: Beispiele, Use Cases.</span></div>
+    <div class="track">
+      <div class="card"><span class="mono acc">Fig. 01</span><h3>Offerte vorbereiten</h3><p>Aus Kundenliste und Preisen, zur Prüfung bereit.</p></div>
+      <div class="card"><span class="mono acc">Fig. 02</span><h3>Rechnung prüfen</h3><p>Abgleich mit Buchhaltung, Abweichungen markiert.</p></div>
+      <div class="card"><span class="mono acc">Fig. 03</span><h3>Marge sehen</h3><p>Wo Marge entsteht und wo sie verloren geht.</p></div>
+      <div class="card"><span class="mono acc">Fig. 04</span><h3>Termine buchen</h3><p>Direkt im Kalender, Sie geben frei.</p></div>
+      <div class="card"><span class="mono acc">Fig. 05</span><h3>Wissen finden</h3><p>Firmen-KI kennt Ihre Ablage und Ihre Regeln.</p></div>
+    </div>
+    <div class="bar"><i></i></div>
+  </div></div>
+</section>
+
+<!-- T07 -->
+<section class="demo" id="t07">
+  <div class="wrap">
+    <div class="meta"><span class="mono acc">T07 / Wörter aus der Unschärfe</span><span class="note">Wort für Wort scharf, leicht versetzt. Weich, ruhig. Passt zu: Zitat, Kernsatz, Ueber mich.</span><button class="replay">Replay</button></div>
+    <h2 class="words" data-fx data-split>Ich helfe Firmen mit 10 bis 50 Leuten, KI dort einzusetzen, wo sie Zeit und Marge bringt.</h2>
+  </div>
+</section>
+
+<!-- T08 -->
+<section class="tall shift" id="t08" data-scroll="track" style="height:220vh">
+  <div class="stick"><div class="wrap">
+    <span class="mono acc">T08 / Farbverschiebung</span>
+    <div class="fig">08</div>
+    <h2>Der Grund wird beim Scrollen blau.</h2>
+    <p class="thin">Kein harter Schnitt zwischen Abschnitten, die Farbe fliesst. Quelle Orveka. Passt zu: Übergang in die Kontakt-Zone.</p>
+  </div></div>
+</section>
+
+<!-- K-A -->
+<section class="combo-head" id="ka" data-fx><div class="wrap">
+  <span class="mono acc">K-A / Ruhig editorial / T01 + T02 + T07</span>
+  <p class="note mono" style="text-transform:none">Am nächsten an der heutigen Seite. Wenig Bewegung, wirkt seriös. Mein Favorit für KMU-Inhaber.</p>
+</div></section>
+<section class="demo" data-fx><div class="wrap">
+  <p class="mono">Ephraim Stiefel / Digital strategy and AI</p>
+  <h1 class="mask"><span class="ln"><span style="--i:0">KI, die in Ihrer</span></span><span class="ln"><span style="--i:1">Firma wirklich</span></span><span class="ln"><span style="--i:2" class="acc">etwas bringt.</span></span></h1>
+  <div class="draw in-parent"><div class="r" style="--i:2"></div></div>
+  <p class="thin words" data-split>Diagnostic zuerst. Dann nur das umsetzen, was sich rechnet.</p>
+  <a class="cta fade-up" href="#ka">Erstgespräch buchen</a>
+</div></section>
+
+<!-- K-B -->
+<section class="combo-head" id="kb" data-fx><div class="wrap">
+  <span class="mono acc">K-B / Zonen / T04 + T08 + T01</span>
+  <p class="note mono" style="text-transform:none">Flächen stapeln sich, Titel steigen aus der Maske, der Grund färbt sich. Am meisten "Wow", vor allem auf dem Handy. Mehr Pflege beim Bau.</p>
+</div></section>
+<section>
+  <div class="panel p1" data-stack><div class="wrap" data-fx>
+    <span class="mono acc">01 / Herausforderung</span>
+    <h2 class="mask"><span class="ln"><span style="--i:0">Alle reden von KI.</span></span><span class="ln"><span style="--i:1" class="acc">Wo bringt sie Ihnen etwas?</span></span></h2>
+  </div></div>
+  <div class="panel p2" data-stack><div class="wrap" data-fx>
+    <span class="mono acc">02 / Lösung</span>
+    <h2 class="mask"><span class="ln"><span style="--i:0">Ein kurzes Diagnostic.</span></span><span class="ln"><span style="--i:1" class="acc">Drei konkrete Chancen.</span></span></h2>
+  </div></div>
+  <div class="tall shift" data-scroll="track" style="height:180vh"><div class="stick"><div class="wrap" data-fx>
+    <span class="mono acc">03 / Kontakt</span>
+    <h2>Erstes Gespräch: 30 Minuten, gratis.</h2>
+    <a class="cta fade-up" href="#kb">Termin wählen</a>
+  </div></div></div>
+</section>
+
+<!-- K-C -->
+<section class="combo-head" id="kc" data-fx><div class="wrap">
+  <span class="mono acc">K-C / Technisch / T05 + T02 + T06</span>
+  <p class="note mono" style="text-transform:none">Labels entschlüsseln sich, Linien zeichnen, Beispiele laufen seitwärts. Wirkt wie ein Daten-Studio. Passt zum Analytics-Profil, kann bei Inhabern kühl wirken.</p>
+</div></section>
+<section class="demo" data-fx><div class="wrap">
+  <div class="scr" data-scramble="Fig. 01 / Data, process, AI"></div>
+  <h2>Wo Marge entsteht.<br><span style="color:var(--ink-soft)">Und wo sie verloren geht.</span></h2>
+  <div class="draw" data-fx><div class="r" style="--i:0"></div></div>
+  <div class="stats">
+    <div><div class="n" data-count="3">0</div><p class="mono">Chancen</p></div>
+    <div><div class="n" data-count="60">0</div><p class="mono">Rohstoffe je Modell</p></div>
+    <div><div class="n" data-count="1">0</div><p class="mono">Quelle der Wahrheit</p></div>
+    <div><div class="n" data-count="0" data-from="27">27</div><p class="mono">Kopien</p></div>
+  </div>
+</div></section>
+<section class="tall" data-scroll="track" style="height:280vh">
+  <div class="stick"><div class="wrap">
+    <div class="scr" data-scramble="Fig. 02 / Use cases"></div>
+    <div class="track">
+      <div class="card"><span class="mono acc">01</span><h3>Preise</h3><p>Preis-Volumen-Effekte aus Ihren eigenen Daten.</p></div>
+      <div class="card"><span class="mono acc">02</span><h3>Einkauf</h3><p>Rohstoffpreise und ihre Wirkung auf das Produkt.</p></div>
+      <div class="card"><span class="mono acc">03</span><h3>Vertrieb</h3><p>Offerten schneller, mit den richtigen Zahlen.</p></div>
+      <div class="card"><span class="mono acc">04</span><h3>Team</h3><p>Firmen-KI mit klaren Zugriffsrechten.</p></div>
+    </div>
+    <div class="bar"><i></i></div>
+  </div></div>
+</section>
+<section class="demo"><div class="wrap" style="min-height:50vh">
+  <p class="mono">Ende. Sag mir, welche Nummern dir gefallen (z.B. "K-A, aber mit T04 für die drei Säulen").</p>
+</div></section>
+
+<script>
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// split text into words for the blur effect
+document.querySelectorAll("[data-split]").forEach(el => {
+  el.classList.add("words");
+  el.innerHTML = el.textContent.trim().split(/\s+/).map((w, i) => `<span class="w" style="--i:${i}">${w}</span>`).join(" ");
+  if (!el.hasAttribute("data-fx")) el.setAttribute("data-fx", "");
+});
+const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/._-";
+function scramble(el) {
+  const target = el.dataset.scramble; let f = 0; const total = 26;
+  clearInterval(el._t);
+  el._t = setInterval(() => {
+    f++;
+    el.textContent = [...target].map((c, i) => (c === " " || i < (f / total) * target.length) ? c : CHARS[Math.random() * CHARS.length | 0]).join("");
+    if (f >= total) { clearInterval(el._t); el.textContent = target; }
+  }, 38);
+}
+function count(el) {
+  const to = +el.dataset.count, from = +(el.dataset.from || 0), t0 = performance.now(), dur = 1300;
+  const step = now => {
+    const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = String(Math.round(from + (to - from) * e)).padStart(2, "0");
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function play(root) {
+  root.querySelectorAll("[data-scramble]").forEach(scramble);
+  root.querySelectorAll("[data-count]").forEach(count);
+}
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("in");
+  e.target.querySelectorAll(".draw").forEach(d => d.classList.add("in"));
+  if (!e.target.closest("[data-played]")) { play(e.target); }
+  e.target.setAttribute("data-played", "");
+  io.unobserve(e.target);
+}), { threshold: .3 });
+document.querySelectorAll("[data-fx]").forEach(el => io.observe(el));
+// replay: take the classes away, force a reflow, put them back
+document.querySelectorAll(".replay").forEach(b => b.addEventListener("click", () => {
+  const sec = b.closest("section");
+  const els = [sec, ...sec.querySelectorAll("[data-fx], .draw, .words")];
+  els.forEach(el => el.classList.remove("in"));
+  void sec.offsetWidth;
+  requestAnimationFrame(() => { els.forEach(el => el.classList.add("in")); play(sec); });
+}));
+// scroll-linked: --p = 0..1 through a tall section, --c = how far the next panel covers this one
+const tracks = [...document.querySelectorAll("[data-scroll=track]")];
+const stacks = [...document.querySelectorAll("[data-stack]")];
+function onScroll() {
+  const vh = innerHeight;
+  tracks.forEach(t => {
+    const r = t.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -r.top / (r.height - vh)));
+    t.style.setProperty("--p", p.toFixed(4));
+    const tr = t.querySelector(".track");
+    if (tr) {
+      const max = tr.scrollWidth - tr.parentElement.clientWidth;
+      tr.style.transform = `translateX(${-p * max}px)`;
+    }
+  });
+  stacks.forEach((s, i) => {
+    const next = stacks[i + 1] && stacks[i + 1].parentElement === s.parentElement ? stacks[i + 1] : s.nextElementSibling;
+    if (!next) return;
+    const top = next.getBoundingClientRect().top;
+    s.style.setProperty("--c", Math.min(1, Math.max(0, (vh - top) / vh)).toFixed(4));
+  });
+}
+if (!reduce) { addEventListener("scroll", () => requestAnimationFrame(onScroll), { passive: true }); addEventListener("resize", onScroll); onScroll(); }
+</script>
+</body>
+</html>
