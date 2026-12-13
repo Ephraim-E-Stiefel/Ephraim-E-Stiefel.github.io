@@ -64,7 +64,7 @@ TEXT = {
             ("Implementation", "The solution that fits what we found: automating recurring processes, an AI assistant that knows your company, or other data solutions for margin and profit growth. Built on your existing systems."),
             ("Ongoing support, when needed", "Once it runs, I stay available: updates, new tasks, questions from your team. As much as you need, when you need it."),
         ],
-        "so_note": "You decide after each step, and the price of each step is agreed in advance. Your existing systems stay in place. Nothing reaches your customers without a person on your team checking it first.",
+        "so_note": "Your existing systems stay in place. Nothing reaches your customers without a person on your team checking it first.",
         "va_label": "What you gain", "va_h2": "What changes for you.",
         "values": [
             ("More profit, not only lower costs", "You see where margin is made and where it leaks, and how to grow it."),
@@ -110,7 +110,7 @@ TEXT = {
             ("Mise en œuvre", "La solution qui correspond à ce que nous avons trouvé : automatiser des processus récurrents, une IA qui connaît votre entreprise, ou d'autres solutions basées sur les données pour faire progresser la marge et le profit. Construite sur vos systèmes existants."),
             ("Suivi, selon vos besoins", "Une fois que tout tourne, je reste disponible : mises à jour, nouvelles tâches, questions de votre équipe. Autant que nécessaire, quand vous en avez besoin."),
         ],
-        "so_note": "Vous décidez après chaque étape, et le prix de chaque étape est convenu à l'avance. Vos systèmes existants restent en place. Rien ne part chez vos clients sans qu'une personne de votre équipe l'ait vérifié.",
+        "so_note": "Vos systèmes existants restent en place. Rien ne part chez vos clients sans qu'une personne de votre équipe l'ait vérifié.",
         "va_label": "Ce que vous y gagnez", "va_h2": "Ce qui change pour vous.",
         "values": [
             ("Plus de profit, pas seulement moins de coûts", "Vous voyez où la marge se crée et où elle se perd, et comment l'augmenter."),
@@ -156,7 +156,7 @@ TEXT = {
             ("Umsetzung", "Die Lösung, die zum Ergebnis passt: wiederkehrende Abläufe automatisieren, eine KI, die Ihre Firma kennt, oder andere Datenlösungen für mehr Marge und Gewinn. Aufgebaut auf Ihren bestehenden Systemen."),
             ("Betreuung nach Bedarf", "Wenn alles läuft, bleibe ich ansprechbar: Updates, neue Aufgaben, Fragen Ihres Teams. So viel, wie Sie brauchen, wenn Sie es brauchen."),
         ],
-        "so_note": "Sie entscheiden nach jedem Schritt, und der Preis jedes Schritts wird vorher vereinbart. Ihre bestehenden Systeme bleiben. Nichts geht an Ihre Kunden, ohne dass jemand aus Ihrem Team es vorher geprüft hat.",
+        "so_note": "Ihre bestehenden Systeme bleiben. Nichts geht an Ihre Kunden, ohne dass jemand aus Ihrem Team es vorher geprüft hat.",
         "va_label": "Ihr Nutzen", "va_h2": "Was sich für Sie ändert.",
         "values": [
             ("Mehr Gewinn, nicht nur weniger Kosten", "Sie sehen, wo Marge entsteht und wo sie verloren geht, und wie Sie sie steigern."),
