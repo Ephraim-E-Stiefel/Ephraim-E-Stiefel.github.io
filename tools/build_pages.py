@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://ephraim-e-stiefel.github.io/"
 MAIL = "ephraim.e.stiefel@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/ephraim-e-stiefel-218512229/"
-UPDATED = "12.12.2026"
+UPDATED = "15.12.2026"
 
 # Cache-Busting: GitHub Pages laesst Browser style.css 10 Min. cachen. Ohne Versionsnummer zeigte ein Handy
 # am 12.12.2026 das neue HTML mit der alten CSS (kaputtes Layout). Die Nummer folgt dem Dateiinhalt.
@@ -89,101 +89,112 @@ TEXT = {
     },
     "fr": {
         "title": "Ephraim Stiefel : partenaire de transformation, stratégie digitale et IA",
-        "desc": "Partenaire de transformation en stratégie digitale et IA. J'aide les entreprises à gagner plus avec leur façon de travailler actuelle, grâce aux données et à l'IA, là où ça rapporte vraiment. Premier appel gratuit.",
+        "desc": "Partenaire de transformation en stratégie digitale et IA, à Genève. J'aide les entreprises à tirer davantage de leur fonctionnement actuel, avec les données et l'IA là où elles rapportent vraiment. Premier échange offert.",
         "skip": "Aller au contenu", "nav_label": "Sections", "lang_label": "Langue",
-        "nav": ["Défi", "Solution", "Bénéfices", "À propos"],
+        "nav": ["Défi", "Solution", "Avantages", "À propos"],
         "book_short": "Prendre rendez-vous",
-        "badge_free": "Premier appel gratuit", "badge_lang": "Français | English | Deutsch",
+        "badge_free": "Premier échange offert", "badge_lang": "Français | English | Deutsch",
         "h1": "Partenaire de transformation.", "h1_accent": "Stratégie digitale et IA.",
-        "lead": "J'aide les entreprises à gagner plus avec leur façon de travailler actuelle, grâce aux données et à l'IA, là où ça rapporte vraiment.",
-        "btn_start": "Démarrer un échange", "btn_mail": "Envoyer un e-mail",
+        "lead": "J'aide les entreprises à tirer davantage de leur fonctionnement actuel, avec les données et l'IA là où elles rapportent vraiment.",
+        "btn_start": "Réserver un premier échange", "btn_mail": "Écrire un e-mail",
         "hero_small": "30 minutes, à réserver directement dans mon agenda.",
         "photo_alt": "Portrait d'Ephraim Stiefel",
         "photo_role": "Partenaire de transformation", "photo_place": "Genève",
-        "ch_label": "Le défi", "ch_h2": "Où l'IA rapporte-t-elle chez vous ?",
-        "ch_p": ["L'IA change la façon dont les entreprises travaillent. La plupart des dirigeants le savent. La vraie question est ailleurs : où est-ce que ça rapporte chez vous, par où commencer, et avec quelles règles pour vos données ?",
-                 "En Suisse, le manque de savoir-faire est l'obstacle numéro un cité par les PME (ZKB 2026). Ce n'est pas le logiciel qui manque."],
-        "so_label": "La solution", "so_h2": "Comprendre. Changer ce qui rapporte. Faire durer.",
-        "so_p": "Je commence par comprendre comment votre entreprise fonctionne. Où se perd le temps, et où se trouve un potentiel de profit à exploiter ? Parfois il est dans un processus, parfois dans les prix et les marges, ou dans des données que vous avez déjà sans vraiment les utiliser. Ensuite je change ce qui doit changer et je m'assure que ça tient dans la durée. Les données et l'IA sont mes outils principaux, pas une fin en soi.",
+        "ch_label": "Le défi", "ch_h2": "Où l'IA peut-elle vraiment vous rapporter ?",
+        "ch_p": ["L'IA change la façon dont les entreprises travaillent, la plupart des dirigeants le savent. La vraie question est ailleurs : où est-elle utile dans votre entreprise ? Par où commencer ? Et quelles règles appliquer à vos données ?",
+                 "En Suisse, les PME citent le manque de savoir-faire comme l'obstacle numéro un (ZKB 2026). Ce n'est pas le logiciel qui manque."],
+        "so_label": "La solution", "so_h2": "Comprendre. Agir là où ça rapporte. Faire durer.",
+        "so_p": "Je commence par comprendre le fonctionnement de votre entreprise. Où se perd le temps, et où se cache un potentiel de profit inexploité ? Parfois dans un processus, parfois dans les prix et les marges, ou dans des données dont vous disposez déjà sans vraiment vous en servir. Ensuite, je mets en œuvre ce qui en vaut la peine et je veille à ce que cela fonctionne dans la durée. Les données et l'IA sont mes principaux outils, pas une fin en soi.",
         "offers": [
-            ("Diagnostic", "En une à deux semaines, une cartographie des opportunités de votre entreprise : où gagner du temps, réduire les coûts et améliorer la marge, côté coûts comme côté revenus, chaque opportunité chiffrée, et une recommandation claire sur où commencer. Point de départ de tout projet."),
-            ("Mise en œuvre", "La solution qui correspond à ce que nous avons trouvé : automatiser des processus récurrents, une IA qui connaît votre entreprise, ou d'autres solutions basées sur les données pour faire progresser la marge et le profit. Construite sur vos systèmes existants."),
-            ("Suivi, selon vos besoins", "Une fois que tout tourne, je reste disponible : mises à jour, nouvelles tâches, questions de votre équipe. Autant que nécessaire, quand vous en avez besoin."),
+            ("Diagnostic", "En une à deux semaines, une cartographie des opportunités de votre entreprise : où gagner du temps et améliorer la marge, côté coûts comme côté revenus. Chaque piste est chiffrée, avec une recommandation claire sur le point de départ. C'est la première étape de tout projet."),
+            ("Mise en œuvre", "Selon ce que le diagnostic a montré : automatiser des processus récurrents, mettre en place un assistant IA qui connaît votre entreprise, ou développer d'autres solutions basées sur les données pour améliorer la marge et le profit. Le tout s'appuie sur vos systèmes existants."),
+            ("Accompagnement à la demande", "Une fois la solution en place, je reste à vos côtés : mises à jour, nouvelles tâches, questions de votre équipe. Selon vos besoins, quand vous le souhaitez."),
         ],
         "so_note": "Vos systèmes existants restent en place. Rien ne part chez vos clients sans qu'une personne de votre équipe l'ait vérifié.",
         "va_label": "Ce que vous y gagnez", "va_h2": "Ce qui change pour vous.",
         "values": [
-            ("Plus de profit, pas seulement moins de coûts", "Vous voyez où la marge se crée et où elle se perd, et comment l'augmenter."),
-            ("Du temps pour le métier", "Moins de temps pour le répétitif autour du travail. Plus pour ce qui demande le savoir-faire de votre équipe."),
-            ("Des résultats mesurés", "On fixe au départ ce qui compte, par exemple le temps gagné ou la marge, et on le mesure avant et après."),
-            ("Tout reste chez vous", "Vos outils et vos comptes. Pas de nouveau logiciel à gérer, pas de données chez moi."),
+            ("Plus de profit, pas seulement moins de coûts", "Vous voyez où se crée la marge, où elle se perd et comment l'augmenter."),
+            ("Du temps pour votre cœur de métier", "Moins de temps pour les tâches répétitives, plus pour ce qui demande le savoir-faire de votre équipe."),
+            ("Des résultats mesurés", "Nous définissons dès le départ ce qui compte, par exemple le temps gagné ou la marge, et nous le mesurons avant et après."),
+            ("Tout reste chez vous", "Vos outils, vos comptes. Aucun nouveau logiciel à gérer, aucune donnée stockée chez moi."),
         ],
         "va_note": "",
         "ab_label": "À propos", "ab_h2": "Ephraim Stiefel, Genève",
-        "ab_p": "J'ai commencé dans l'audit chez PwC. Aujourd'hui, je mène des projets digitaux et d'IA chez dsm-firmenich, un groupe international, avec en parallèle un master en Business Analytics et de la recherche en machine learning à l'Université de Genève. Mon propre travail tourne chaque jour sur un système d'IA que j'ai construit moi-même. C'est cette approche que j'apporte aux entreprises : stratégie digitale, optimisation des processus et IA, mesurées par les résultats.",
-        "cv": [("Focus", "Stratégie digitale, optimisation des processus, IA"),
+        "ab_p": "J'ai débuté dans l'audit chez PwC. Aujourd'hui, je mène des projets digitaux et d'IA chez dsm-firmenich, un groupe international. En parallèle, j'effectue un master en Business Analytics à l'Université de Genève, où je fais aussi de la recherche en machine learning. Au quotidien, je travaille avec un système d'IA que j'ai construit moi-même. C'est cette approche que j'apporte aux entreprises : stratégie digitale, optimisation des processus et IA, jugées sur les résultats.",
+        "cv": [("Domaines", "Stratégie digitale, optimisation des processus, IA"),
                ("Aujourd'hui", "Projets digitaux et d'IA chez dsm-firmenich"), ("Débuts", "Audit chez PwC"),
                ("Langues", "Français, allemand, anglais")],
         "linkedin": "Profil LinkedIn",
-        "ct_label": "Contact", "ct_h2": "Voyons ce qui vaut la peine chez vous.",
-        "ct_p": "Le premier appel est gratuit : 30 minutes, en français, anglais ou allemand. Réservez-le directement dans mon agenda.",
-        "ct_p2": "Vous préférez écrire ? L'e-mail s'ouvre avec trois courtes questions. Répondez-y autant que vous le souhaitez.",
+        "ct_label": "Contact", "ct_h2": "Voyons ensemble ce qui vaut la peine chez vous.",
+        "ct_p": "Le premier échange est offert : 30 minutes, en français, en anglais ou en allemand. Réservez-le directement dans mon agenda.",
+        "ct_p2": "Vous préférez écrire ? L'e-mail s'ouvre avec trois courtes questions. Quelques mots suffisent.",
         "legal": "Mentions légales", "privacy": "Protection des données", "updated": "Mise à jour",
         "mail_subject": "Demande d'échange (site web)",
-        "mail_body": "Bonjour Ephraim,\r\n\r\n1. Que fait votre entreprise, et combien de personnes y travaillent ?\r\n2. Où part le plus de temps aujourd'hui, ou qu'est-ce qui bloque ?\r\n3. À quoi ressemblerait un bon résultat pour vous ?\r\n\r\n",
-        "book_subject": "Rendez-vous de 30 minutes",
+        "mail_body": "Bonjour Monsieur Stiefel,\r\n\r\n1. Que fait votre entreprise et combien de personnes y travaillent ?\r\n2. Où perdez-vous le plus de temps aujourd'hui, ou qu'est-ce qui bloque ?\r\n3. À quoi ressemblerait un bon résultat pour vous ?\r\n\r\n",
+        "book_subject": "Premier échange de 30 minutes",
     },
     "de": {
-        "title": "Ephraim Stiefel: Transformationspartner, Digitalstrategie und KI",
-        "desc": "Transformationspartner für Digitalstrategie und KI. Ich helfe Firmen, mehr aus der Art zu verdienen, wie sie heute schon arbeiten, mit Daten und KI dort, wo es sich wirklich lohnt. Das erste Gespräch ist kostenlos.",
+        "title": "Ephraim Stiefel: Transformationspartner für Digitalstrategie und KI",
+        "desc": "Transformationspartner für Digitalstrategie und KI in Genf. Ich helfe Unternehmen, mehr aus ihren bestehenden Abläufen herauszuholen, mit Daten und KI dort, wo es sich wirklich rechnet. Das Erstgespräch ist kostenlos.",
         "skip": "Zum Inhalt", "nav_label": "Abschnitte", "lang_label": "Sprache",
         "nav": ["Herausforderung", "Lösung", "Nutzen", "Über mich"],
         "book_short": "Termin buchen",
-        "badge_free": "Erstes Gespräch kostenlos", "badge_lang": "Deutsch | Français | English",
+        "badge_free": "Erstgespräch kostenlos", "badge_lang": "Deutsch | Français | English",
         "h1": "Transformationspartner.", "h1_accent": "Digitalstrategie und KI.",
-        "lead": "Ich helfe Firmen, mehr aus der Art zu verdienen, wie sie heute schon arbeiten, mit Daten und KI dort, wo es sich wirklich lohnt.",
-        "btn_start": "Gespräch starten", "btn_mail": "Mail schreiben",
-        "hero_small": "30 Minuten, direkt in meinem Kalender gebucht.",
+        "lead": "Ich helfe Unternehmen, mehr aus ihren bestehenden Abläufen herauszuholen, mit Daten und KI dort, wo es sich wirklich rechnet.",
+        "btn_start": "Erstgespräch buchen", "btn_mail": "E-Mail schreiben",
+        "hero_small": "30 Minuten. Den Termin wählen Sie direkt in meinem Kalender.",
         "photo_alt": "Porträt von Ephraim Stiefel",
         "photo_role": "Transformationspartner", "photo_place": "Genf",
-        "ch_label": "Die Herausforderung", "ch_h2": "Wo lohnt sich KI in Ihrer Firma?",
-        "ch_p": ["KI verändert, wie Firmen arbeiten. Das wissen die meisten Führungskräfte. Die eigentliche Frage ist eine andere: Wo bringt es in Ihrer Firma etwas, wo fangen Sie an, und welche Regeln gelten für Ihre Daten?",
-                 "In der Schweiz nennen KMU fehlendes Know-how als Hindernis Nummer eins (ZKB 2026). Es fehlt nicht an der Software."],
-        "so_label": "Die Lösung", "so_h2": "Verstehen. Ändern, was sich lohnt. Am Laufen halten.",
-        "so_p": "Zuerst verstehe ich, wie Ihre Firma läuft. Wo geht Zeit verloren, und wo liegt Gewinnpotenzial, das sich heben lässt? Manchmal steckt es in einem Ablauf, manchmal in Preisen und Margen oder in Daten, die schon da sind, aber kaum genutzt werden. Dann ändere ich, was sich ändern muss, und sorge dafür, dass es läuft. Daten und KI sind meine Hauptwerkzeuge, nicht das Ziel.",
+        "ch_label": "Die Herausforderung", "ch_h2": "Wo lohnt sich KI in Ihrem Unternehmen?",
+        "ch_p": ["KI verändert, wie Unternehmen arbeiten. Das wissen die meisten Führungskräfte. Offen ist meist etwas anderes: Wo bringt sie Ihrem Unternehmen konkret etwas? Womit fangen Sie an? Und welche Regeln gelten für Ihre Daten?",
+                 "In der Schweiz nennen KMU fehlendes Know-how als Hindernis Nummer eins (ZKB 2026). An der Software liegt es nicht."],
+        "so_label": "Die Lösung", "so_h2": "Verstehen. Umsetzen, was sich lohnt. Dranbleiben.",
+        "so_p": "Zuerst schaue ich mir an, wie Ihr Unternehmen arbeitet. Wo geht Zeit verloren, und wo liegt Gewinnpotenzial brach? Manchmal steckt es in einem Ablauf, manchmal in Preisen und Margen oder in Daten, die vorhanden sind, aber kaum genutzt werden. Dann setze ich um, was sich lohnt, und sorge dafür, dass es im Alltag funktioniert. Daten und KI sind dabei meine wichtigsten Werkzeuge, nicht das Ziel.",
         "offers": [
-            ("KI-Check", "In ein bis zwei Wochen eine Opportunity Map Ihrer Firma: wo sich Zeit, Kosten und Marge gewinnen lassen, auf der Kosten- wie auf der Umsatzseite, jede Chance mit geschätztem Wert, und eine klare Empfehlung, wo Sie anfangen. Der Einstieg in jedes Projekt."),
-            ("Umsetzung", "Die Lösung, die zum Ergebnis passt: wiederkehrende Abläufe automatisieren, eine KI, die Ihre Firma kennt, oder andere Datenlösungen für mehr Marge und Gewinn. Aufgebaut auf Ihren bestehenden Systemen."),
-            ("Betreuung nach Bedarf", "Wenn alles läuft, bleibe ich ansprechbar: Updates, neue Aufgaben, Fragen Ihres Teams. So viel, wie Sie brauchen, wenn Sie es brauchen."),
+            ("KI-Check", "In ein bis zwei Wochen eine Opportunity Map Ihres Unternehmens: wo Sie Zeit sparen und mehr Marge erzielen können, auf der Kosten- wie auf der Umsatzseite. Jede Chance mit geschätztem Wert, dazu eine klare Empfehlung, wo Sie anfangen. Damit beginnt jedes Projekt."),
+            ("Umsetzung", "Je nachdem, was der KI-Check zeigt: die Automatisierung wiederkehrender Abläufe, ein KI-Assistent, der Ihr Unternehmen kennt, oder eine andere Datenlösung für mehr Marge und Gewinn. Aufgebaut auf den Systemen, die Sie bereits nutzen."),
+            ("Betreuung nach Bedarf", "Wenn alles läuft, bleibe ich Ihr Ansprechpartner: für Updates, neue Aufgaben und Fragen aus Ihrem Team. In dem Umfang, den Sie brauchen."),
         ],
         "so_note": "Ihre bestehenden Systeme bleiben. Nichts geht an Ihre Kunden, ohne dass jemand aus Ihrem Team es vorher geprüft hat.",
         "va_label": "Ihr Nutzen", "va_h2": "Was sich für Sie ändert.",
         "values": [
-            ("Mehr Gewinn, nicht nur weniger Kosten", "Sie sehen, wo Marge entsteht und wo sie verloren geht, und wie Sie sie steigern."),
-            ("Zeit für Facharbeit", "Weniger Zeit für die wiederkehrende Arbeit rund um die Arbeit. Mehr Zeit für das, was das Fachwissen Ihres Teams braucht."),
-            ("Gemessene Ergebnisse", "Wir legen zu Beginn fest, was zählt, etwa gesparte Zeit oder Marge, und messen es vorher und nachher."),
-            ("Alles bleibt bei Ihnen", "Ihre Werkzeuge und Ihre Konten. Keine neue Software zu betreiben, keine Daten bei mir."),
+            ("Mehr Gewinn, nicht nur tiefere Kosten", "Sie sehen, wo Marge entsteht, wo sie verloren geht und wie Sie sie steigern."),
+            ("Mehr Zeit fürs Kerngeschäft", "Weniger Zeit für Routinearbeit, mehr Zeit für das, wofür es das Fachwissen Ihres Teams braucht."),
+            ("Messbare Ergebnisse", "Wir legen zu Beginn fest, was zählt, etwa gesparte Zeit oder Marge, und messen es vorher und nachher."),
+            ("Alles bleibt bei Ihnen", "Ihre Werkzeuge, Ihre Konten. Sie müssen keine neue Software betreiben, und Ihre Daten liegen nicht bei mir."),
         ],
         "va_note": "",
         "ab_label": "Über mich", "ab_h2": "Ephraim Stiefel, Genf",
-        "ab_p": "Ich habe in der Wirtschaftsprüfung bei PwC angefangen. Heute treibe ich bei dsm-firmenich, einem internationalen Konzern, Digital- und KI-Projekte voran, daneben Master in Business Analytics und Forschung im Bereich Machine Learning an der Universität Genf. Meine eigene Arbeit läuft jeden Tag über ein KI-System, das ich selbst gebaut habe. Diesen Ansatz bringe ich in Firmen: Digitalstrategie, Prozessoptimierung und KI, gemessen an Ergebnissen.",
-        "cv": [("Fokus", "Digitalstrategie, Prozessoptimierung, KI"),
-               ("Heute", "Digital- und KI-Projekte bei dsm-firmenich"), ("Angefangen", "Wirtschaftsprüfung bei PwC"),
+        "ab_p": "Angefangen habe ich in der Wirtschaftsprüfung bei PwC. Heute treibe ich bei dsm-firmenich, einem internationalen Konzern, Digital- und KI-Projekte voran. Daneben studiere ich Business Analytics (Master) an der Universität Genf und forsche dort im Bereich Machine Learning. Meine eigene Arbeit organisiere ich jeden Tag mit einem KI-System, das ich selbst gebaut habe. Diesen Ansatz bringe ich in Unternehmen ein: Digitalstrategie, Prozessoptimierung und KI, gemessen an Ergebnissen.",
+        "cv": [("Schwerpunkte", "Digitalstrategie, Prozessoptimierung, KI"),
+               ("Heute", "Digital- und KI-Projekte bei dsm-firmenich"), ("Einstieg", "Wirtschaftsprüfung bei PwC"),
                ("Sprachen", "Deutsch, Französisch, Englisch")],
         "linkedin": "LinkedIn-Profil",
-        "ct_label": "Kontakt", "ct_h2": "Schauen wir, was sich in Ihrer Firma lohnt.",
-        "ct_p": "Das erste Gespräch ist kostenlos: 30 Minuten, auf Deutsch, Französisch oder Englisch. Buchen Sie es direkt in meinem Kalender.",
-        "ct_p2": "Lieber schreiben? Die Mail öffnet sich mit drei kurzen Fragen. Beantworten Sie so viel, wie Sie möchten.",
+        "ct_label": "Kontakt", "ct_h2": "Schauen wir, was sich in Ihrem Unternehmen lohnt.",
+        "ct_p": "Das Erstgespräch ist kostenlos: 30 Minuten, auf Deutsch, Französisch oder Englisch. Den Termin buchen Sie direkt in meinem Kalender.",
+        "ct_p2": "Sie schreiben lieber? Dann öffnet sich eine Nachricht mit drei kurzen Fragen. Ein paar Stichworte genügen.",
         "legal": "Impressum", "privacy": "Datenschutz", "updated": "Stand",
         "mail_subject": "Gesprächsanfrage (Website)",
-        "mail_body": "Guten Tag Herr Stiefel,\r\n\r\n1. Was macht Ihre Firma, und wie viele Personen arbeiten dort?\r\n2. Wo geht heute am meisten Zeit verloren, oder wo stockt es?\r\n3. Wie sähe ein gutes Ergebnis für Sie aus?\r\n\r\n",
-        "book_subject": "Termin 30 Minuten",
+        "mail_body": "Guten Tag Herr Stiefel,\r\n\r\n1. Was macht Ihr Unternehmen, und wie viele Mitarbeitende hat es?\r\n2. Wo geht heute am meisten Zeit verloren, oder wo stockt es?\r\n3. Wie sähe ein gutes Ergebnis für Sie aus?\r\n\r\n",
+        "book_subject": "Erstgespräch, 30 Minuten",
     },
 }
 
 
 def e(s):
     return html.escape(s, quote=True)
+
+
+def fr_typo(v):
+    """Franzoesische Typografie (seit 15.12.2026): geschuetztes Leerzeichen vor : ; ! ? und in « », damit
+    das Zeichen nie allein am Zeilenanfang steht. Wirkt auf alle FR-Texte, auch Mail-Betreff und -Text."""
+    if isinstance(v, str):
+        v = re.sub(r" ([:;!?])", "\u00a0\\1", v)
+        return v.replace("« ", "«\u00a0").replace(" »", "\u00a0»")
+    if isinstance(v, (list, tuple)):
+        return type(v)(fr_typo(x) for x in v)
+    return v
 
 
 def mailto(subject, body=None):
@@ -208,11 +219,14 @@ COORD = "GVA 46.2044° N / 6.1432° E"
 
 def page(lang, green=False):
     t = TEXT[lang]
+    if lang == "fr":
+        t = {k: fr_typo(v) for k, v in t.items()}
     up = ("../" if PATHS[lang] else "") + ("../" if green else "")
     mail = e(mailto(t["mail_subject"], t["mail_body"]))
     book = e(BOOKING_URL or mailto(t["book_subject"]))
     book_attr = ' rel="noopener"' if BOOKING_URL else ""
     ids = ["challenge", "solution", "value", "about"]
+    colon = "\u00a0: " if lang == "fr" else ": "  # FR: geschuetztes Leerzeichen vor dem Doppelpunkt
 
     alts = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{PATHS[l]}">' for l in ORDER)
     alts += f'\n<link rel="alternate" hreflang="x-default" href="{SITE}">'
@@ -391,7 +405,7 @@ def page(lang, green=False):
       <a href="{up}impressum.html#{lang}">{e(t["legal"])}</a>
       <a href="{up}privacy.html#{lang}">{e(t["privacy"])}</a>
     </nav>
-    <span>{e(t["updated"])}: {UPDATED}</span>
+    <span>{e(t["updated"])}{colon}{UPDATED}</span>
   </div>
 </footer>
 </body>
